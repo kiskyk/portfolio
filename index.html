@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>kiskyk — 制作物</title>
+	<meta name="description" content="個人開発の制作物。課題・設計・実装・結果をまとめています。">
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠</text></svg>">
+	<style>
+		:root {
+			--paper: #f5efe3;
+			--card: #fffcf5;
+			--ink: #43362a;
+			--muted: #93826d;
+			--wood: #a8683a;
+			--wood-deep: #7c4a24;
+			--line: #e6dbc7;
+			--tag: rgba(168, 104, 58, 0.12);
+			--serif: "Iowan Old Style", "Hiragino Mincho ProN", "Yu Mincho", "BIZ UDMincho", serif;
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:root {
+				--paper: #16140f;
+				--card: #1e1b15;
+				--ink: #e8dfd0;
+				--muted: #9d8f7a;
+				--wood: #c98a52;
+				--wood-deep: #e0a366;
+				--line: #342e24;
+				--tag: rgba(201, 138, 82, 0.18);
+			}
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+			background: var(--paper);
+			color: var(--ink);
+			max-width: 760px;
+			margin: 0 auto;
+			padding: 32px 18px 64px;
+			line-height: 1.8;
+		}
+
+		a {
+			color: var(--wood-deep);
+		}
+
+		:focus-visible {
+			outline: 2px solid var(--wood);
+			outline-offset: 2px;
+		}
+
+		header {
+			margin: 8px 0 36px;
+		}
+
+		.eyebrow {
+			margin: 0;
+			font-size: 0.75rem;
+			letter-spacing: 0.35em;
+			color: var(--wood);
+			font-weight: 600;
+		}
+
+		h1 {
+			font-family: var(--serif);
+			font-size: 1.9rem;
+			font-weight: 600;
+			line-height: 1.4;
+			margin: 6px 0 14px;
+		}
+
+		.lede {
+			margin: 0;
+			color: var(--muted);
+			font-size: 0.95rem;
+		}
+
+		h2 {
+			font-family: var(--serif);
+			font-size: 1.2rem;
+			font-weight: 600;
+			margin: 40px 0 16px;
+			padding-left: 10px;
+			border-left: 3px solid var(--wood);
+		}
+
+		.work {
+			background: var(--card);
+			border: 1px solid var(--line);
+			border-radius: 14px;
+			padding: 22px;
+			margin-bottom: 18px;
+		}
+
+		.work h3 {
+			font-family: var(--serif);
+			font-size: 1.15rem;
+			margin: 0 0 4px;
+		}
+
+		.work .meta {
+			margin: 0 0 14px;
+			font-size: 0.8rem;
+			color: var(--muted);
+		}
+
+		.work dl {
+			margin: 0;
+			display: grid;
+			grid-template-columns: 4.5em 1fr;
+			gap: 6px 14px;
+			font-size: 0.92rem;
+		}
+
+		.work dt {
+			color: var(--wood);
+			font-weight: 600;
+			font-size: 0.82rem;
+			padding-top: 0.2em;
+		}
+
+		.work dd {
+			margin: 0;
+		}
+
+		.links {
+			margin-top: 16px;
+			padding-top: 14px;
+			border-top: 1px dashed var(--line);
+			font-size: 0.88rem;
+		}
+
+		.links a {
+			margin-right: 16px;
+			white-space: nowrap;
+		}
+
+		.tag {
+			display: inline-block;
+			font-size: 0.72rem;
+			color: var(--wood-deep);
+			background: var(--tag);
+			border-radius: 999px;
+			padding: 2px 11px;
+			margin: 0 6px 4px 0;
+		}
+
+		.private {
+			font-size: 0.82rem;
+			color: var(--muted);
+			margin-top: 14px;
+			padding-top: 12px;
+			border-top: 1px dashed var(--line);
+		}
+
+		.skills p {
+			margin: 6px 0 0;
+			font-size: 0.92rem;
+		}
+
+		.skills .label {
+			color: var(--muted);
+			font-size: 0.8rem;
+		}
+
+		footer {
+			margin-top: 48px;
+			padding-top: 18px;
+			border-top: 1px solid var(--line);
+			font-size: 0.85rem;
+			color: var(--muted);
+		}
+	</style>
+</head>
+
+<body>
+	<header>
+		<p class="eyebrow">WORKS</p>
+		<h1>作ったもの</h1>
+		<p class="lede">
+			都内の大学でコンピュータサイエンスを専攻しています（2年、人工知能コース）。
+			個人開発では、作り始める前に「何を作らないか」を決めることを重視しています。
+			実装にはAIエージェントを使い、設計の判断と検証は自分で行う進め方をとっています。
+		</p>
+	</header>
+
+	<h2>公開している制作物</h2>
+
+	<article class="work">
+		<h3>ErgoChair — 椅子選択支援</h3>
+		<p class="meta">
+			<span class="tag">JavaScript</span><span class="tag">MediaPipe</span><span class="tag">Cloudflare
+				Pages</span><span class="tag">公開稼働中</span>
+		</p>
+		<dl>
+			<dt>課題</dt>
+			<dd>椅子が体に合うかは座面高でほぼ決まるが、通販サイトに座面高の絞り込みがない。座面高は商品説明の文章に埋もれていて、一件ずつ読まないと分からない。</dd>
+			<dt>設計</dt>
+			<dd>費用をかけない制約から、データベースを持たない静的サイトとサーバーレス関数だけで構成した。外部APIのキーはブラウザに渡さず、同一パスをサーバー側の関数が受けて付与する。</dd>
+			<dt>実装</dt>
+			<dd>フレームワークを使わない素のJavaScript。写真からの骨格検出はブラウザ内で完結させ、画像を外部へ送らない。計算ロジックは純関数に隔離してテスト6件。</dd>
+			<dt>結果</dt>
+			<dd>身長172cmの入力に対し推奨座面高43cmを算出し、その範囲に対応する椅子を商品説明から抽出して10件表示する。公開して運用中。</dd>
+		</dl>
+		<div class="links">
+			<a href="https://ergochair.pages.dev" target="_blank" rel="noopener">デモを開く</a>
+			<a href="https://github.com/kiskyk/ergochair" target="_blank" rel="noopener">GitHub</a>
+		</div>
+	</article>
+
+	<article class="work">
+		<h3>Interchange 立体戦術マップ</h3>
+		<p class="meta">
+			<span class="tag">three.js</span><span class="tag">WebGL</span><span class="tag">Vite</span><span
+				class="tag">テスト51件</span>
+		</p>
+		<dl>
+			<dt>課題</dt>
+			<dd>3層構造のマップは、平面の攻略図では階層が重なって縦の位置関係が読めない。どの階のどこに出口があるかを、記憶の中の高さ情報と突き合わせて判断することになる。</dd>
+			<dt>設計</dt>
+			<dd>3枚のフロア図を実際の高度差で積み上げた。ゲーム座標、画像座標、3D空間座標の変換を一箇所に集約し、テクスチャの反転は直値ではなく変換式から導出させて、式を直せば描画も追随するようにした。</dd>
+			<dt>実装</dt>
+			<dd>three.jsで3枚の平面を高度差をつけて配置し、階層の間隔を1倍から5倍まで可変にした。描画そのものではなく、描画位置を決める計算をテストの対象にしている。</dd>
+			<dt>結果</dt>
+			<dd>座標変換の検証は、地図データから予測した矩形と実際の描画位置の突き合わせで許容誤差内に収まることを確認した。</dd>
+		</dl>
+		<div class="links">
+			<a href="https://github.com/kiskyk/tarkov-3d-map" target="_blank" rel="noopener">GitHub</a>
+		</div>
+	</article>
+
+	<h2>非公開の制作物</h2>
+
+	<article class="work">
+		<h3>大学シラバス取得と履修計画ツール</h3>
+		<p class="meta">
+			<span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">テスト170件</span>
+		</p>
+		<dl>
+			<dt>課題</dt>
+			<dd>履修計画では、開講科目、時間割の重なり、卒業要件の充足状況という3つを突き合わせる必要があり、手作業では毎学期やり直すことになる。</dd>
+			<dt>設計</dt>
+			<dd>認証を必要とする学務システムではなく、ログイン不要の公開シラバスだけを使う構成にした。認証情報を持たなければ、その管理と壊れやすいログイン処理を抱え込まずに済む。</dd>
+			<dt>実装</dt>
+			<dd>取得したデータをSQLiteへ蓄積し、全文検索、時間割の衝突判定、卒業要件との突き合わせ、登録上限に収まる時間割の組み立てまでをCLIで扱えるようにした。</dd>
+			<dt>結果</dt>
+			<dd>294件を27秒で取得し、履修中の科目が曜日と時限まで一致することを検証した。卒業要件の残り単位も既存の試算と一致した。</dd>
+		</dl>
+		<p class="private">
+			<strong>公開していない理由：</strong>
+			対象サイトの robots.txt が全てのクローラーを拒否していることを確認したため、公開を見送りました。
+			個人が低頻度で取得することと、公開して多数が自動取得することは別だと判断しています。
+			選考の場では非公開リポジトリを共有できます。
+		</p>
+	</article>
+
+	<article class="work">
+		<h3>Windows スタートアップ管理アプリ</h3>
+		<p class="meta">
+			<span class="tag">Rust</span><span class="tag">Tauri</span><span class="tag">React</span><span
+				class="tag">開発中</span>
+		</p>
+		<dl>
+			<dt>課題</dt>
+			<dd>Windowsの自動起動アプリは登録場所がレジストリとスタートアップフォルダに分かれ、起動順や遅延を制御する手段が標準にない。</dd>
+			<dt>設計</dt>
+			<dd>登録場所の違いを一つのモデルに正規化し、起動順、遅延、用途別のプロファイル切り替えを扱えるようにした。</dd>
+			<dt>実装</dt>
+			<dd>UIをReact、システム操作をRustで書き、Tauriで結合している。</dd>
+			<dt>結果</dt>
+			<dd>最小構成の動作を検証済み。公開に向けて整備中。</dd>
+		</dl>
+	</article>
+
+	<h2>使う技術</h2>
+
+	<div class="work skills">
+		<p class="label">主に使う</p>
+		<p>Python、JavaScript、C、Java</p>
+		<p class="label">学習中</p>
+		<p>Rust（Tauriアプリの実装で使用）、機械学習の基礎数学</p>
+		<p class="label">環境</p>
+		<p>Git、Docker、VS Code、Cloudflare Pages、パッケージ管理は uv</p>
+	</div>
+
+	<footer>
+		<p>連絡は <a href="https://github.com/kiskyk" target="_blank" rel="noopener">GitHub</a> まで。</p>
+	</footer>
+</body>
+
+</html>
