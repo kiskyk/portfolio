@@ -105,6 +105,14 @@
 			margin: 0 0 4px;
 		}
 
+		.work img {
+			display: block;
+			width: 100%;
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			margin: 0 0 16px;
+		}
+
 		.work .meta {
 			margin: 0 0 14px;
 			font-size: 0.8rem;
@@ -192,6 +200,54 @@
 	</header>
 
 	<h2>公開している制作物</h2>
+
+	<article class="work">
+		<h3>underworld — ローカルLLMで動く人工社会</h3>
+		<p class="meta">
+			<span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">PixiJS</span><span
+				class="tag">WebSocket</span><span class="tag">SQLite</span><span class="tag">テスト248件</span>
+		</p>
+		<img src="https://raw.githubusercontent.com/kiskyk/underworld/main/docs/images/demo-overview.gif"
+			alt="村を上から眺め、8人の住人がそれぞれの予定に従って移動している様子" loading="lazy" width="880" height="520">
+		<dl>
+			<dt>課題</dt>
+			<dd>LLMを使ったキャラクターの多くは、話しかけられたときだけ応答する。観察者がいない間も生活が続き、その間の出来事が記憶として残る世界にするには、記憶・計画・関係を持続させる仕組みを世界側に置く必要がある。</dd>
+			<dt>設計</dt>
+			<dd>世界の進行（Pythonサーバー）と観察（Webクライアント）を分離し、ブラウザを閉じても村の時間が進む構成にした。LLMはクラウドAPIを使わずローカル（LM
+				Studio）に限定して、運用費と外部依存をなくしている。記憶の扱いはGenerative Agents（Park et al., 2023）の記憶ストリーム方式を土台にした。</dd>
+			<dt>実装</dt>
+			<dd>tickによる世界の進行と、LLM生成を伴う会話を非同期ジョブに分け、生成待ちで世界が止まらないようにした。イベントには単調増加のseqを付け、再接続時はスナップショットと差分で追従する。テストはPython
+				185件・TypeScript 63件。</dd>
+			<dt>結果</dt>
+			<dd>実LLMでゲーム内2日を通し、観察者が入力した布告「明日祭りを開く」が会話2件・内省6件を経て、翌朝の計画に住人8人全員へ伝播することを確認した。会話は1日6〜12回発生し、2日間で28ペア中14ペアが会話した。</dd>
+		</dl>
+		<div class="links">
+			<a href="https://github.com/kiskyk/underworld" target="_blank" rel="noopener">GitHub（デモ6本・設計あり）</a>
+		</div>
+	</article>
+
+	<article class="work">
+		<h3>ローカルLLM適合チェッカー</h3>
+		<p class="meta">
+			<span class="tag">TypeScript</span><span class="tag">Cloudflare Pages</span><span
+				class="tag">Hugging Face API</span><span class="tag">テスト25件</span><span class="tag">公開稼働中</span>
+		</p>
+		<dl>
+			<dt>課題</dt>
+			<dd>手持ちのGPUでどのローカルLLMが動くかを調べると、VRAMに収まるかを計算するツールは見つかる。ただし収まっても実用にならない量子化があり、「収まるか」と「使えるか」は一致しない。</dd>
+			<dt>設計</dt>
+			<dd>モデルの情報はHugging Face
+				APIから自動で取り、実用に足るかの判定だけを自前で持った。データの更新を手作業にしないまま、既存の計算機との違いを判定側に残すための切り分けになっている。</dd>
+			<dt>実装</dt>
+			<dd>判定ロジックを純関数に隔離してテスト25件。APIキーはブラウザへ渡さず、同一パスをサーバー側の関数が受けて付与する。</dd>
+			<dt>結果</dt>
+			<dd>必要VRAMを「ファイルサイズ＋KVキャッシュ＋オーバーヘッド0.8GB」と置いた設計値が、16GB環境での実測2件（余裕0.9GB／0.1GB）と一致した。判定は5分類で提示し、推定値であることをUIに明記している。</dd>
+		</dl>
+		<div class="links">
+			<a href="https://local-llm-fit.pages.dev" target="_blank" rel="noopener">デモを開く</a>
+			<a href="https://github.com/kiskyk/local-llm-fit" target="_blank" rel="noopener">GitHub</a>
+		</div>
+	</article>
 
 	<article class="work">
 		<h3>ErgoChair — 椅子選択支援</h3>
@@ -283,11 +339,13 @@
 
 	<div class="work skills">
 		<p class="label">主に使う</p>
-		<p>Python、JavaScript、C、Java</p>
+		<p>Python、TypeScript / JavaScript、C、Java</p>
 		<p class="label">学習中</p>
 		<p>Rust（Tauriアプリの実装で使用）、機械学習の基礎数学</p>
 		<p class="label">環境</p>
 		<p>Git、Docker、VS Code、Cloudflare Pages、パッケージ管理は uv</p>
+		<p class="label">その他</p>
+		<p>ローカルLLMの運用（LM Studio、VRAMに対する量子化の選定）、画像生成（ComfyUI）</p>
 	</div>
 
 	<footer>
