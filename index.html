@@ -3,33 +3,38 @@
 
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>kiskyk — 制作物</title>
-	<meta name="description" content="個人開発の制作物。課題・設計・実装・結果をまとめています。">
-	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠</text></svg>">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>kiskyk の制作物</title>
+	<meta name="description" content="個人開発の制作物。課題・設計・実装と、実測した結果をまとめています。">
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23eef1ee'/><path d='M4 0v16M8 0v16M12 0v16M0 4h16M0 8h16M0 12h16' stroke='%23b9cbbf' stroke-width='.6'/><path d='M3 11l3 2 7-9' fill='none' stroke='%231f3fbf' stroke-width='2'/></svg>">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 	<style>
+		/* 方眼の検証記録: 各作品の左に実測値を青インクで書いた方眼の欄、右に課題→設計→実装→結果 */
 		:root {
-			--paper: #f5efe3;
-			--card: #fffcf5;
-			--ink: #43362a;
-			--muted: #93826d;
-			--wood: #a8683a;
-			--wood-deep: #7c4a24;
-			--line: #e6dbc7;
-			--tag: rgba(168, 104, 58, 0.12);
-			--serif: "Iowan Old Style", "Hiragino Mincho ProN", "Yu Mincho", "BIZ UDMincho", serif;
+			--ground: #eef1ee;
+			--sheet: #f8faf7;
+			--ink: #17201b;
+			--sub: #56635c;
+			--rule: #c9d4cc;
+			--grid: rgba(38, 108, 78, 0.14);
+			--blue: #1f3fbf;
+			--jp: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+			--num: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
 		}
 
 		@media (prefers-color-scheme: dark) {
 			:root {
-				--paper: #16140f;
-				--card: #1e1b15;
-				--ink: #e8dfd0;
-				--muted: #9d8f7a;
-				--wood: #c98a52;
-				--wood-deep: #e0a366;
-				--line: #342e24;
-				--tag: rgba(201, 138, 82, 0.18);
+				color-scheme: dark;
+				--ground: #0f1311;
+				--sheet: #151b18;
+				--ink: #e3e9e5;
+				--sub: #9ba8a1;
+				--rule: #2b3631;
+				--grid: rgba(140, 200, 170, 0.10);
+				--blue: #9db0ff;
 			}
 		}
 
@@ -38,319 +43,631 @@
 		}
 
 		body {
-			font-family: "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
-			background: var(--paper);
+			margin: 0;
+			background: var(--ground);
 			color: var(--ink);
-			max-width: 760px;
+			font-family: var(--jp);
+			font-size: 16px;
+			line-height: 1.85;
+			padding-left: max(18px, env(safe-area-inset-left, 0px));
+			padding-right: max(18px, env(safe-area-inset-right, 0px));
+		}
+
+		.wrap {
+			max-width: 1040px;
 			margin: 0 auto;
-			padding: 32px 18px 64px;
-			line-height: 1.8;
+			padding-block: 56px 72px;
 		}
 
 		a {
-			color: var(--wood-deep);
+			color: var(--blue);
+			text-underline-offset: 0.2em;
 		}
 
 		:focus-visible {
-			outline: 2px solid var(--wood);
-			outline-offset: 2px;
+			outline: 2px solid var(--blue);
+			outline-offset: 3px;
 		}
 
-		header {
-			margin: 8px 0 36px;
-		}
-
-		.eyebrow {
+		h1,
+		h2,
+		h3 {
+			text-wrap: balance;
 			margin: 0;
-			font-size: 0.75rem;
-			letter-spacing: 0.35em;
-			color: var(--wood);
-			font-weight: 600;
+		}
+
+		/* 冒頭 */
+		header {
+			display: grid;
+			gap: 18px;
+			max-width: 44em;
+		}
+
+		.who {
+			margin: 0;
+			font-weight: 700;
+			color: var(--sub);
 		}
 
 		h1 {
-			font-family: var(--serif);
-			font-size: 1.9rem;
-			font-weight: 600;
-			line-height: 1.4;
-			margin: 6px 0 14px;
+			font-size: clamp(2rem, 1.2rem + 3.4vw, 3.4rem);
+			font-weight: 900;
+			line-height: 1.3;
+			letter-spacing: 0.01em;
 		}
 
-		.lede {
+		h1 span {
+			display: inline-block;
+		}
+
+		header p {
 			margin: 0;
-			color: var(--muted);
-			font-size: 0.95rem;
 		}
 
-		h2 {
-			font-family: var(--serif);
-			font-size: 1.2rem;
-			font-weight: 600;
-			margin: 40px 0 16px;
-			padding-left: 10px;
-			border-left: 3px solid var(--wood);
+		/* 結果の一覧 */
+		.index {
+			margin-top: 48px;
+			border-top: 2px solid var(--ink);
 		}
 
-		.work {
-			background: var(--card);
-			border: 1px solid var(--line);
-			border-radius: 14px;
-			padding: 22px;
-			margin-bottom: 18px;
+		.index a {
+			display: grid;
+			grid-template-columns: minmax(10em, 1.3fr) 2fr auto;
+			align-items: baseline;
+			gap: 4px 24px;
+			padding-block: 12px;
+			border-bottom: 1px solid var(--rule);
+			color: inherit;
+			text-decoration: none;
 		}
 
-		.work h3 {
-			font-family: var(--serif);
+		.index a:hover .i-name {
+			color: var(--blue);
+			text-decoration: underline;
+		}
+
+		.i-name {
+			font-weight: 700;
+		}
+
+		.i-val {
+			font-family: var(--num);
+			font-weight: 700;
+			color: var(--blue);
 			font-size: 1.15rem;
-			margin: 0 0 4px;
+			font-variant-numeric: tabular-nums;
 		}
 
-		.work img {
+		.i-val small {
+			font-family: var(--jp);
+			font-size: 0.8rem;
+			font-weight: 500;
+			color: var(--sub);
+			margin-left: 0.5em;
+		}
+
+		.i-state {
+			font-size: 0.85rem;
+			color: var(--sub);
+			text-align: right;
+		}
+
+		/* 節見出し */
+		h2 {
+			margin-top: 88px;
+			font-size: 1.5rem;
+			font-weight: 900;
+			padding-bottom: 10px;
+			border-bottom: 2px solid var(--ink);
+		}
+
+		/* 作品 */
+		.work {
+			display: grid;
+			grid-template-columns: 300px 1fr;
+			gap: 36px;
+			padding-block: 44px;
+			border-bottom: 1px solid var(--rule);
+			scroll-margin-top: 16px;
+		}
+
+		.result {
+			align-self: start;
+			position: sticky;
+			top: calc(env(safe-area-inset-top, 0px) + 20px);
+			background-color: var(--sheet);
+			background-image:
+				linear-gradient(var(--grid) 1px, transparent 1px),
+				linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+			background-size: 12px 12px;
+			border: 1px solid var(--rule);
+			padding: 22px 22px 20px;
+		}
+
+		.value {
+			margin: 0;
+			font-family: var(--num);
+			font-weight: 700;
+			font-size: clamp(3rem, 2.2rem + 2.6vw, 4.2rem);
+			line-height: 1;
+			letter-spacing: -0.02em;
+			color: var(--blue);
+			font-variant-numeric: tabular-nums;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			gap: 0 0.12em;
+		}
+
+		.value .u {
+			font-family: var(--jp);
+			font-weight: 700;
+			font-size: 0.36em;
+			letter-spacing: 0;
+		}
+
+		.value .to {
+			font-size: 0.5em;
+			color: var(--sub);
+			margin-inline: 0.1em;
+		}
+
+		.value.long {
+			font-size: 2.9rem;
+		}
+
+		.value.word {
+			font-family: var(--jp);
+			font-weight: 900;
+			font-size: 2.4rem;
+		}
+
+		.what {
+			margin: 14px 0 0;
+			font-size: 0.9rem;
+			line-height: 1.7;
+		}
+
+		.what+.what {
+			margin-top: 10px;
+			padding-top: 10px;
+			border-top: 1px solid var(--rule);
+			color: var(--sub);
+		}
+
+		.body {
+			display: grid;
+			gap: 18px;
+			min-width: 0;
+		}
+
+		.body h3 {
+			font-size: 1.6rem;
+			font-weight: 900;
+			line-height: 1.35;
+		}
+
+		.body h3 span {
+			display: block;
+			font-size: 1rem;
+			font-weight: 500;
+			color: var(--sub);
+			margin-top: 4px;
+		}
+
+		.tech {
+			margin: 0;
+			font-size: 0.88rem;
+			color: var(--sub);
+		}
+
+		.body img {
 			display: block;
 			width: 100%;
-			border: 1px solid var(--line);
-			border-radius: 10px;
-			margin: 0 0 16px;
+			max-width: 100%;
+			height: auto;
+			border: 1px solid var(--rule);
 		}
 
-		.work .meta {
-			margin: 0 0 14px;
-			font-size: 0.8rem;
-			color: var(--muted);
-		}
-
-		.work dl {
+		/* 課題→設計→実装→結果は順番がある流れなので、左に一本の線でつなぐ */
+		.steps {
 			margin: 0;
 			display: grid;
-			grid-template-columns: 4.5em 1fr;
-			gap: 6px 14px;
-			font-size: 0.92rem;
+			max-width: 40em;
 		}
 
-		.work dt {
-			color: var(--wood);
-			font-weight: 600;
-			font-size: 0.82rem;
-			padding-top: 0.2em;
+		.steps>div {
+			display: grid;
+			grid-template-columns: 4em 1fr;
+			gap: 0 16px;
+			position: relative;
+			padding-bottom: 14px;
 		}
 
-		.work dd {
+		.steps>div::before {
+			content: "";
+			position: absolute;
+			left: 0.45em;
+			top: 1.1em;
+			bottom: -0.2em;
+			width: 2px;
+			background: var(--rule);
+		}
+
+		.steps>div:last-child::before {
+			display: none;
+		}
+
+		.steps dt {
+			font-weight: 700;
+			font-size: 0.9rem;
+			padding-left: 1.4em;
+			position: relative;
+		}
+
+		.steps dt::before {
+			content: "";
+			position: absolute;
+			left: 0.1em;
+			top: 0.62em;
+			width: 0.75em;
+			height: 0.75em;
+			border: 2px solid var(--sub);
+			background: var(--ground);
+			box-sizing: border-box;
+		}
+
+		.steps>div:last-child dt::before {
+			border-color: var(--blue);
+			background: var(--blue);
+		}
+
+		.steps>div:last-child dt {
+			color: var(--blue);
+		}
+
+		.steps dd {
 			margin: 0;
 		}
 
 		.links {
-			margin-top: 16px;
-			padding-top: 14px;
-			border-top: 1px dashed var(--line);
-			font-size: 0.88rem;
-		}
-
-		.links a {
-			margin-right: 16px;
-			white-space: nowrap;
-		}
-
-		.tag {
-			display: inline-block;
-			font-size: 0.72rem;
-			color: var(--wood-deep);
-			background: var(--tag);
-			border-radius: 999px;
-			padding: 2px 11px;
-			margin: 0 6px 4px 0;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px 24px;
+			margin: 0;
+			font-weight: 700;
 		}
 
 		.private {
-			font-size: 0.82rem;
-			color: var(--muted);
-			margin-top: 14px;
-			padding-top: 12px;
-			border-top: 1px dashed var(--line);
-		}
-
-		.skills p {
-			margin: 6px 0 0;
+			margin: 0;
+			max-width: 40em;
 			font-size: 0.92rem;
+			border-left: 3px solid var(--ink);
+			padding-left: 14px;
 		}
 
-		.skills .label {
-			color: var(--muted);
-			font-size: 0.8rem;
+		/* 技術 */
+		.skills {
+			display: grid;
+			grid-template-columns: 8em 1fr;
+			gap: 10px 24px;
+			margin: 28px 0 0;
+			max-width: 46em;
+		}
+
+		.skills dt {
+			font-weight: 700;
+			color: var(--sub);
+		}
+
+		.skills dd {
+			margin: 0;
 		}
 
 		footer {
-			margin-top: 48px;
+			margin-top: 72px;
 			padding-top: 18px;
-			border-top: 1px solid var(--line);
-			font-size: 0.85rem;
-			color: var(--muted);
+			border-top: 2px solid var(--ink);
+		}
+
+		footer p {
+			margin: 0;
+		}
+
+		@media (max-width: 760px) {
+			.wrap {
+				padding-block: 36px 56px;
+			}
+
+			.index a {
+				grid-template-columns: 1fr auto;
+			}
+
+			.i-val {
+				grid-column: 1 / -1;
+				grid-row: 2;
+			}
+
+			.work {
+				grid-template-columns: 1fr;
+				gap: 22px;
+			}
+
+			.result {
+				position: static;
+			}
+
+			/* 狭い幅では作品名を数値の欄より先に出す */
+			.body {
+				display: contents;
+			}
+
+			.body h3,
+			.tech {
+				order: -1;
+			}
+
+			.tech {
+				margin-top: -12px;
+			}
+
+			.steps>div {
+				grid-template-columns: 1fr;
+			}
+
+			.steps dd {
+				padding-left: 1.4em;
+			}
+
+			.skills {
+				grid-template-columns: 1fr;
+				gap: 2px;
+			}
+
+			.skills dd {
+				margin-bottom: 10px;
+			}
 		}
 	</style>
 </head>
 
 <body>
-	<header>
-		<p class="eyebrow">WORKS</p>
-		<h1>作ったもの</h1>
-		<p class="lede">
-			都内の大学でコンピュータサイエンスを専攻しています（2年、人工知能コース）。
-			個人開発では、作り始める前に「何を作らないか」を決めることを重視しています。
-			実装にはAIエージェントを使い、設計の判断と検証は自分で行う進め方をとっています。
-		</p>
-	</header>
+	<div class="wrap">
+		<header>
+			<p class="who">kiskyk ／ 都内の大学 コンピュータサイエンス専攻（2年、人工知能コース）</p>
+			<h1><span>作る前に、</span><span>何を作らないかを</span><span>決める。</span></h1>
+			<p>
+				個人開発では、作り始める前に作らないものを決め、作ったあとは数値で確かめます。
+				実装にはAIエージェントを使い、設計の判断と検証は自分で行っています。
+				各作品の左の欄は、その作品で実際に測った結果です。
+			</p>
+			<p><a href="https://github.com/kiskyk" target="_blank" rel="noopener">GitHub: kiskyk</a></p>
+		</header>
 
-	<h2>公開している制作物</h2>
+		<nav class="index" aria-label="作品と結果の一覧">
+			<a href="#underworld"><span class="i-name">underworld</span><span class="i-val">8/8人<small>布告が全住人の計画に届いた</small></span><span class="i-state">GitHub</span></a>
+			<a href="#llm-fit"><span class="i-name">ローカルLLM適合チェッカー</span><span class="i-val">0.1 GB<small>実測で残ったVRAM、設計値と一致</small></span><span class="i-state">公開稼働中</span></a>
+			<a href="#ergochair"><span class="i-name">ErgoChair</span><span class="i-val">172 → 43 cm<small>身長から推奨座面高</small></span><span class="i-state">公開稼働中</span></a>
+			<a href="#interchange"><span class="i-name">Interchange 立体戦術マップ</span><span class="i-val">3層<small>実際の高度差で積層</small></span><span class="i-state">GitHub</span></a>
+			<a href="#syllabus"><span class="i-name">シラバス取得と履修計画</span><span class="i-val">294件 / 27秒<small>公開シラバスの取得</small></span><span class="i-state">非公開</span></a>
+			<a href="#startup"><span class="i-name">スタートアップ管理アプリ</span><span class="i-val">最小構成<small>動作を検証済み</small></span><span class="i-state">開発中</span></a>
+		</nav>
 
-	<article class="work">
-		<h3>underworld — ローカルLLMで動く人工社会</h3>
-		<p class="meta">
-			<span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">PixiJS</span><span
-				class="tag">WebSocket</span><span class="tag">SQLite</span><span class="tag">テスト248件</span>
-		</p>
-		<img src="https://raw.githubusercontent.com/kiskyk/underworld/main/docs/images/demo-overview.gif"
-			alt="村を上から眺め、8人の住人がそれぞれの予定に従って移動している様子" loading="lazy" width="880" height="520">
-		<dl>
-			<dt>課題</dt>
-			<dd>LLMを使ったキャラクターの多くは、話しかけられたときだけ応答する。観察者がいない間も生活が続き、その間の出来事が記憶として残る世界にするには、記憶・計画・関係を持続させる仕組みを世界側に置く必要がある。</dd>
-			<dt>設計</dt>
-			<dd>世界の進行（Pythonサーバー）と観察（Webクライアント）を分離し、ブラウザを閉じても村の時間が進む構成にした。LLMはクラウドAPIを使わずローカル（LM
-				Studio）に限定して、運用費と外部依存をなくしている。記憶の扱いはGenerative Agents（Park et al., 2023）の記憶ストリーム方式を土台にした。</dd>
-			<dt>実装</dt>
-			<dd>tickによる世界の進行と、LLM生成を伴う会話を非同期ジョブに分け、生成待ちで世界が止まらないようにした。イベントには単調増加のseqを付け、再接続時はスナップショットと差分で追従する。テストはPython
-				185件・TypeScript 63件。</dd>
-			<dt>結果</dt>
-			<dd>実LLMでゲーム内2日を通し、観察者が入力した布告「明日祭りを開く」が会話2件・内省6件を経て、翌朝の計画に住人8人全員へ伝播することを確認した。会話は1日6〜12回発生し、2日間で28ペア中14ペアが会話した。</dd>
+		<h2>公開している制作物</h2>
+
+		<article class="work" id="underworld">
+			<div class="result">
+				<p class="value">8<span class="to">/</span>8<span class="u">人</span></p>
+				<p class="what">観察者が入力した布告「明日祭りを開く」が、会話2件・内省6件を経て、翌朝には住人8人全員の計画に入った。</p>
+				<p class="what">ゲーム内2日で28ペア中14ペアが会話。テストはPython 185件・TypeScript 63件。</p>
+			</div>
+			<div class="body">
+				<h3>underworld<span>ローカルLLMで動く人工社会</span></h3>
+				<p class="tech">Python、TypeScript、PixiJS、WebSocket、SQLite</p>
+				<img src="https://raw.githubusercontent.com/kiskyk/underworld/main/docs/images/demo-overview.gif"
+					alt="村を上から眺め、8人の住人がそれぞれの予定に従って移動している様子" loading="lazy" width="880" height="520">
+				<dl class="steps">
+					<div>
+						<dt>課題</dt>
+						<dd>LLMを使ったキャラクターの多くは、話しかけられたときだけ応答する。観察者がいない間も生活が続き、その間の出来事が記憶として残る世界にするには、記憶・計画・関係を持続させる仕組みを世界側に置く必要がある。</dd>
+					</div>
+					<div>
+						<dt>設計</dt>
+						<dd>世界の進行（Pythonサーバー）と観察（Webクライアント）を分離し、ブラウザを閉じても村の時間が進む構成にした。LLMはクラウドAPIを使わずローカル（LM Studio）に限定して、運用費と外部依存をなくしている。記憶の扱いはGenerative Agents（Park et al., 2023）の記憶ストリーム方式を土台にした。</dd>
+					</div>
+					<div>
+						<dt>実装</dt>
+						<dd>tickによる世界の進行と、LLM生成を伴う会話を非同期ジョブに分け、生成待ちで世界が止まらないようにした。イベントには単調増加のseqを付け、再接続時はスナップショットと差分で追従する。</dd>
+					</div>
+					<div>
+						<dt>結果</dt>
+						<dd>実LLMでゲーム内2日を通し、布告が翌朝の計画に住人8人全員へ伝播することを確認した。会話は1日6〜12回発生した。</dd>
+					</div>
+				</dl>
+				<p class="links"><a href="https://github.com/kiskyk/underworld" target="_blank" rel="noopener">GitHub（デモ6本・設計あり）</a></p>
+			</div>
+		</article>
+
+		<article class="work" id="llm-fit">
+			<div class="result">
+				<p class="value">0.1<span class="u">GB</span></p>
+				<p class="what">16GB環境の実測で残ったVRAM。設計値どおり収まった。</p>
+				<p class="what">もう1件の実測では0.9GBが残り、こちらも設計値と一致。</p>
+			</div>
+			<div class="body">
+				<h3>ローカルLLM適合チェッカー<span>手持ちのGPUで実用になるモデルを判定する</span></h3>
+				<p class="tech">TypeScript、Cloudflare Pages、Hugging Face API、テスト25件</p>
+				<dl class="steps">
+					<div>
+						<dt>課題</dt>
+						<dd>手持ちのGPUでどのローカルLLMが動くかを調べると、VRAMに収まるかを計算するツールは見つかる。ただし収まっても実用にならない量子化があり、「収まるか」と「使えるか」は一致しない。</dd>
+					</div>
+					<div>
+						<dt>設計</dt>
+						<dd>モデルの情報はHugging Face APIから自動で取り、実用に足るかの判定だけを自前で持った。データの更新を手作業にしないまま、既存の計算機との違いを判定側に残すための切り分けになっている。</dd>
+					</div>
+					<div>
+						<dt>実装</dt>
+						<dd>判定ロジックを純関数に隔離してテスト25件。APIキーはブラウザへ渡さず、同一パスをサーバー側の関数が受けて付与する。</dd>
+					</div>
+					<div>
+						<dt>結果</dt>
+						<dd>必要VRAMを「ファイルサイズ＋KVキャッシュ＋オーバーヘッド0.8GB」と置いた設計値が、16GB環境での実測2件（余裕0.9GB／0.1GB）と一致した。判定は5分類で提示し、推定値であることをUIに明記している。</dd>
+					</div>
+				</dl>
+				<p class="links">
+					<a href="https://local-llm-fit.pages.dev" target="_blank" rel="noopener">デモを開く</a>
+					<a href="https://github.com/kiskyk/local-llm-fit" target="_blank" rel="noopener">GitHub</a>
+				</p>
+			</div>
+		</article>
+
+		<article class="work" id="ergochair">
+			<div class="result">
+				<p class="value long">172<span class="u">cm</span><span class="to">→</span>43<span class="u">cm</span></p>
+				<p class="what">身長172cmの入力から推奨座面高43cmを算出し、合う椅子を商品説明から10件抽出した。</p>
+			</div>
+			<div class="body">
+				<h3>ErgoChair<span>座面高から椅子を選ぶ</span></h3>
+				<p class="tech">JavaScript、MediaPipe、Cloudflare Pages、テスト6件</p>
+				<dl class="steps">
+					<div>
+						<dt>課題</dt>
+						<dd>椅子が体に合うかは座面高でほぼ決まるが、通販サイトに座面高の絞り込みがない。座面高は商品説明の文章に埋もれていて、一件ずつ読まないと分からない。</dd>
+					</div>
+					<div>
+						<dt>設計</dt>
+						<dd>費用をかけない制約から、データベースを持たない静的サイトとサーバーレス関数だけで構成した。外部APIのキーはブラウザに渡さず、同一パスをサーバー側の関数が受けて付与する。</dd>
+					</div>
+					<div>
+						<dt>実装</dt>
+						<dd>フレームワークを使わない素のJavaScript。写真からの骨格検出はブラウザ内で完結させ、画像を外部へ送らない。計算ロジックは純関数に隔離してテスト6件。</dd>
+					</div>
+					<div>
+						<dt>結果</dt>
+						<dd>身長172cmの入力に対し推奨座面高43cmを算出し、その範囲に対応する椅子を商品説明から抽出して10件表示する。公開して運用中。</dd>
+					</div>
+				</dl>
+				<p class="links">
+					<a href="https://ergochair.pages.dev" target="_blank" rel="noopener">デモを開く</a>
+					<a href="https://github.com/kiskyk/ergochair" target="_blank" rel="noopener">GitHub</a>
+				</p>
+			</div>
+		</article>
+
+		<article class="work" id="interchange">
+			<div class="result">
+				<p class="value">3<span class="u">層</span></p>
+				<p class="what">3枚のフロア図を実際の高度差で積み上げ、階層の間隔を1倍から5倍まで変えられる。</p>
+				<p class="what">予測した矩形と実際の描画位置の差は許容誤差内。テスト51件。</p>
+			</div>
+			<div class="body">
+				<h3>Interchange 立体戦術マップ<span>階層の重なりを高さで読む</span></h3>
+				<p class="tech">three.js、WebGL、Vite</p>
+				<dl class="steps">
+					<div>
+						<dt>課題</dt>
+						<dd>3層構造のマップは、平面の攻略図では階層が重なって縦の位置関係が読めない。どの階のどこに出口があるかを、記憶の中の高さ情報と突き合わせて判断することになる。</dd>
+					</div>
+					<div>
+						<dt>設計</dt>
+						<dd>3枚のフロア図を実際の高度差で積み上げた。ゲーム座標、画像座標、3D空間座標の変換を一箇所に集約し、テクスチャの反転は直値ではなく変換式から導出させて、式を直せば描画も追随するようにした。</dd>
+					</div>
+					<div>
+						<dt>実装</dt>
+						<dd>three.jsで3枚の平面を高度差をつけて配置し、階層の間隔を1倍から5倍まで可変にした。描画そのものではなく、描画位置を決める計算をテストの対象にしている。</dd>
+					</div>
+					<div>
+						<dt>結果</dt>
+						<dd>座標変換の検証は、地図データから予測した矩形と実際の描画位置の突き合わせで許容誤差内に収まることを確認した。</dd>
+					</div>
+				</dl>
+				<p class="links"><a href="https://github.com/kiskyk/tarkov-3d-map" target="_blank" rel="noopener">GitHub</a></p>
+			</div>
+		</article>
+
+		<h2>非公開の制作物</h2>
+
+		<article class="work" id="syllabus">
+			<div class="result">
+				<p class="value">294<span class="u">件</span><span class="to">/</span>27<span class="u">秒</span></p>
+				<p class="what">公開シラバスを取得し、履修中の科目が曜日と時限まで一致することを確かめた。</p>
+				<p class="what">卒業要件の残り単位も既存の試算と一致。テスト170件。</p>
+			</div>
+			<div class="body">
+				<h3>大学シラバス取得と履修計画ツール<span>開講科目・時間割・卒業要件を突き合わせる</span></h3>
+				<p class="tech">Python、SQLite</p>
+				<dl class="steps">
+					<div>
+						<dt>課題</dt>
+						<dd>履修計画では、開講科目、時間割の重なり、卒業要件の充足状況という3つを突き合わせる必要があり、手作業では毎学期やり直すことになる。</dd>
+					</div>
+					<div>
+						<dt>設計</dt>
+						<dd>認証を必要とする学務システムではなく、ログイン不要の公開シラバスだけを使う構成にした。認証情報を持たなければ、その管理と壊れやすいログイン処理を抱え込まずに済む。</dd>
+					</div>
+					<div>
+						<dt>実装</dt>
+						<dd>取得したデータをSQLiteへ蓄積し、全文検索、時間割の衝突判定、卒業要件との突き合わせ、登録上限に収まる時間割の組み立てまでをCLIで扱えるようにした。</dd>
+					</div>
+					<div>
+						<dt>結果</dt>
+						<dd>294件を27秒で取得し、履修中の科目が曜日と時限まで一致することを検証した。卒業要件の残り単位も既存の試算と一致した。</dd>
+					</div>
+				</dl>
+				<p class="private">
+					<strong>公開していない理由：</strong>対象サイトの robots.txt が全てのクローラーを拒否していることを確認したため、公開を見送りました。
+					個人が低頻度で取得することと、公開して多数が自動取得することは別だと判断しています。
+					選考の場では非公開リポジトリを共有できます。
+				</p>
+			</div>
+		</article>
+
+		<article class="work" id="startup">
+			<div class="result">
+				<p class="value word">開発中</p>
+				<p class="what">最小構成の動作を検証済み。公開に向けて整備している。</p>
+			</div>
+			<div class="body">
+				<h3>Windows スタートアップ管理アプリ<span>自動起動の順番と遅延を管理する</span></h3>
+				<p class="tech">Rust、Tauri、React</p>
+				<dl class="steps">
+					<div>
+						<dt>課題</dt>
+						<dd>Windowsの自動起動アプリは登録場所がレジストリとスタートアップフォルダに分かれ、起動順や遅延を制御する手段が標準にない。</dd>
+					</div>
+					<div>
+						<dt>設計</dt>
+						<dd>登録場所の違いを一つのモデルに正規化し、起動順、遅延、用途別のプロファイル切り替えを扱えるようにした。</dd>
+					</div>
+					<div>
+						<dt>実装</dt>
+						<dd>UIをReact、システム操作をRustで書き、Tauriで結合している。</dd>
+					</div>
+					<div>
+						<dt>結果</dt>
+						<dd>最小構成の動作を検証済み。公開に向けて整備中。</dd>
+					</div>
+				</dl>
+			</div>
+		</article>
+
+		<h2>使う技術</h2>
+		<dl class="skills">
+			<dt>主に使う</dt>
+			<dd>Python、TypeScript / JavaScript、C、Java</dd>
+			<dt>学習中</dt>
+			<dd>Rust（Tauriアプリの実装で使用）、機械学習の基礎数学</dd>
+			<dt>環境</dt>
+			<dd>Git、Docker、VS Code、Cloudflare Pages、パッケージ管理は uv</dd>
+			<dt>その他</dt>
+			<dd>ローカルLLMの運用（LM Studio、VRAMに対する量子化の選定）、画像生成（ComfyUI）</dd>
 		</dl>
-		<div class="links">
-			<a href="https://github.com/kiskyk/underworld" target="_blank" rel="noopener">GitHub（デモ6本・設計あり）</a>
-		</div>
-	</article>
 
-	<article class="work">
-		<h3>ローカルLLM適合チェッカー</h3>
-		<p class="meta">
-			<span class="tag">TypeScript</span><span class="tag">Cloudflare Pages</span><span
-				class="tag">Hugging Face API</span><span class="tag">テスト25件</span><span class="tag">公開稼働中</span>
-		</p>
-		<dl>
-			<dt>課題</dt>
-			<dd>手持ちのGPUでどのローカルLLMが動くかを調べると、VRAMに収まるかを計算するツールは見つかる。ただし収まっても実用にならない量子化があり、「収まるか」と「使えるか」は一致しない。</dd>
-			<dt>設計</dt>
-			<dd>モデルの情報はHugging Face
-				APIから自動で取り、実用に足るかの判定だけを自前で持った。データの更新を手作業にしないまま、既存の計算機との違いを判定側に残すための切り分けになっている。</dd>
-			<dt>実装</dt>
-			<dd>判定ロジックを純関数に隔離してテスト25件。APIキーはブラウザへ渡さず、同一パスをサーバー側の関数が受けて付与する。</dd>
-			<dt>結果</dt>
-			<dd>必要VRAMを「ファイルサイズ＋KVキャッシュ＋オーバーヘッド0.8GB」と置いた設計値が、16GB環境での実測2件（余裕0.9GB／0.1GB）と一致した。判定は5分類で提示し、推定値であることをUIに明記している。</dd>
-		</dl>
-		<div class="links">
-			<a href="https://local-llm-fit.pages.dev" target="_blank" rel="noopener">デモを開く</a>
-			<a href="https://github.com/kiskyk/local-llm-fit" target="_blank" rel="noopener">GitHub</a>
-		</div>
-	</article>
-
-	<article class="work">
-		<h3>ErgoChair — 椅子選択支援</h3>
-		<p class="meta">
-			<span class="tag">JavaScript</span><span class="tag">MediaPipe</span><span class="tag">Cloudflare
-				Pages</span><span class="tag">公開稼働中</span>
-		</p>
-		<dl>
-			<dt>課題</dt>
-			<dd>椅子が体に合うかは座面高でほぼ決まるが、通販サイトに座面高の絞り込みがない。座面高は商品説明の文章に埋もれていて、一件ずつ読まないと分からない。</dd>
-			<dt>設計</dt>
-			<dd>費用をかけない制約から、データベースを持たない静的サイトとサーバーレス関数だけで構成した。外部APIのキーはブラウザに渡さず、同一パスをサーバー側の関数が受けて付与する。</dd>
-			<dt>実装</dt>
-			<dd>フレームワークを使わない素のJavaScript。写真からの骨格検出はブラウザ内で完結させ、画像を外部へ送らない。計算ロジックは純関数に隔離してテスト6件。</dd>
-			<dt>結果</dt>
-			<dd>身長172cmの入力に対し推奨座面高43cmを算出し、その範囲に対応する椅子を商品説明から抽出して10件表示する。公開して運用中。</dd>
-		</dl>
-		<div class="links">
-			<a href="https://ergochair.pages.dev" target="_blank" rel="noopener">デモを開く</a>
-			<a href="https://github.com/kiskyk/ergochair" target="_blank" rel="noopener">GitHub</a>
-		</div>
-	</article>
-
-	<article class="work">
-		<h3>Interchange 立体戦術マップ</h3>
-		<p class="meta">
-			<span class="tag">three.js</span><span class="tag">WebGL</span><span class="tag">Vite</span><span
-				class="tag">テスト51件</span>
-		</p>
-		<dl>
-			<dt>課題</dt>
-			<dd>3層構造のマップは、平面の攻略図では階層が重なって縦の位置関係が読めない。どの階のどこに出口があるかを、記憶の中の高さ情報と突き合わせて判断することになる。</dd>
-			<dt>設計</dt>
-			<dd>3枚のフロア図を実際の高度差で積み上げた。ゲーム座標、画像座標、3D空間座標の変換を一箇所に集約し、テクスチャの反転は直値ではなく変換式から導出させて、式を直せば描画も追随するようにした。</dd>
-			<dt>実装</dt>
-			<dd>three.jsで3枚の平面を高度差をつけて配置し、階層の間隔を1倍から5倍まで可変にした。描画そのものではなく、描画位置を決める計算をテストの対象にしている。</dd>
-			<dt>結果</dt>
-			<dd>座標変換の検証は、地図データから予測した矩形と実際の描画位置の突き合わせで許容誤差内に収まることを確認した。</dd>
-		</dl>
-		<div class="links">
-			<a href="https://github.com/kiskyk/tarkov-3d-map" target="_blank" rel="noopener">GitHub</a>
-		</div>
-	</article>
-
-	<h2>非公開の制作物</h2>
-
-	<article class="work">
-		<h3>大学シラバス取得と履修計画ツール</h3>
-		<p class="meta">
-			<span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">テスト170件</span>
-		</p>
-		<dl>
-			<dt>課題</dt>
-			<dd>履修計画では、開講科目、時間割の重なり、卒業要件の充足状況という3つを突き合わせる必要があり、手作業では毎学期やり直すことになる。</dd>
-			<dt>設計</dt>
-			<dd>認証を必要とする学務システムではなく、ログイン不要の公開シラバスだけを使う構成にした。認証情報を持たなければ、その管理と壊れやすいログイン処理を抱え込まずに済む。</dd>
-			<dt>実装</dt>
-			<dd>取得したデータをSQLiteへ蓄積し、全文検索、時間割の衝突判定、卒業要件との突き合わせ、登録上限に収まる時間割の組み立てまでをCLIで扱えるようにした。</dd>
-			<dt>結果</dt>
-			<dd>294件を27秒で取得し、履修中の科目が曜日と時限まで一致することを検証した。卒業要件の残り単位も既存の試算と一致した。</dd>
-		</dl>
-		<p class="private">
-			<strong>公開していない理由：</strong>
-			対象サイトの robots.txt が全てのクローラーを拒否していることを確認したため、公開を見送りました。
-			個人が低頻度で取得することと、公開して多数が自動取得することは別だと判断しています。
-			選考の場では非公開リポジトリを共有できます。
-		</p>
-	</article>
-
-	<article class="work">
-		<h3>Windows スタートアップ管理アプリ</h3>
-		<p class="meta">
-			<span class="tag">Rust</span><span class="tag">Tauri</span><span class="tag">React</span><span
-				class="tag">開発中</span>
-		</p>
-		<dl>
-			<dt>課題</dt>
-			<dd>Windowsの自動起動アプリは登録場所がレジストリとスタートアップフォルダに分かれ、起動順や遅延を制御する手段が標準にない。</dd>
-			<dt>設計</dt>
-			<dd>登録場所の違いを一つのモデルに正規化し、起動順、遅延、用途別のプロファイル切り替えを扱えるようにした。</dd>
-			<dt>実装</dt>
-			<dd>UIをReact、システム操作をRustで書き、Tauriで結合している。</dd>
-			<dt>結果</dt>
-			<dd>最小構成の動作を検証済み。公開に向けて整備中。</dd>
-		</dl>
-	</article>
-
-	<h2>使う技術</h2>
-
-	<div class="work skills">
-		<p class="label">主に使う</p>
-		<p>Python、TypeScript / JavaScript、C、Java</p>
-		<p class="label">学習中</p>
-		<p>Rust（Tauriアプリの実装で使用）、機械学習の基礎数学</p>
-		<p class="label">環境</p>
-		<p>Git、Docker、VS Code、Cloudflare Pages、パッケージ管理は uv</p>
-		<p class="label">その他</p>
-		<p>ローカルLLMの運用（LM Studio、VRAMに対する量子化の選定）、画像生成（ComfyUI）</p>
+		<footer>
+			<p>連絡は <a href="https://github.com/kiskyk" target="_blank" rel="noopener">GitHub</a> まで。</p>
+		</footer>
 	</div>
-
-	<footer>
-		<p>連絡は <a href="https://github.com/kiskyk" target="_blank" rel="noopener">GitHub</a> まで。</p>
-	</footer>
 </body>
 
 </html>
