@@ -6,35 +6,46 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<title>kiskyk の制作物</title>
 	<meta name="description" content="個人開発の制作物。課題・設計・実装と、実測した結果をまとめています。">
-	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23eef1ee'/><path d='M4 0v16M8 0v16M12 0v16M0 4h16M0 8h16M0 12h16' stroke='%23b9cbbf' stroke-width='.6'/><path d='M3 11l3 2 7-9' fill='none' stroke='%231f3fbf' stroke-width='2'/></svg>">
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='8' height='8' fill='%231f5a52'/><rect x='8' width='8' height='8' fill='%23d3a43c'/><rect y='8' width='8' height='8' fill='%232f4a8a'/><rect x='8' y='8' width='8' height='8' fill='%235b3a5e'/></svg>">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet"
-		href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+		href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 	<style>
-		/* 方眼の検証記録: 各作品の左に実測値を青インクで書いた方眼の欄、右に課題→設計→実装→結果 */
+		/* 色面と大きな数字: 作品ごとに1色の面を置き、実測値を大きな欧文数字で載せる */
 		:root {
-			--ground: #eef1ee;
-			--sheet: #f8faf7;
-			--ink: #17201b;
-			--sub: #56635c;
-			--rule: #c9d4cc;
-			--grid: rgba(38, 108, 78, 0.14);
-			--blue: #1f3fbf;
+			--bg: #ffffff;
+			--ink: #141414;
+			--sub: #555753;
+			--rule: #d9d9d4;
+			--link: #23407e;
 			--jp: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
-			--num: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+			--num: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+			/* 作品の色面と、その上の文字色 */
+			--teal: #1f5a52;
+			--cobalt: #2f4a8a;
+			--ochre: #d3a43c;
+			--plum: #5b3a5e;
+			--olive: #5d6a2b;
+			--stone: #dcdad2;
+			--on-dark: #ffffff;
+			--on-light: #161616;
 		}
 
 		@media (prefers-color-scheme: dark) {
 			:root {
 				color-scheme: dark;
-				--ground: #0f1311;
-				--sheet: #151b18;
-				--ink: #e3e9e5;
-				--sub: #9ba8a1;
-				--rule: #2b3631;
-				--grid: rgba(140, 200, 170, 0.10);
-				--blue: #9db0ff;
+				--bg: #111211;
+				--ink: #ecece8;
+				--sub: #a6a8a2;
+				--rule: #30322f;
+				--link: #a9bdf2;
+				--teal: #23675e;
+				--cobalt: #3a5598;
+				--plum: #6a4670;
+				--olive: #5f6c2c;
+				--stone: #3a3b37;
 			}
 		}
 
@@ -44,254 +55,323 @@
 
 		body {
 			margin: 0;
-			background: var(--ground);
+			background: var(--bg);
 			color: var(--ink);
 			font-family: var(--jp);
 			font-size: 16px;
 			line-height: 1.85;
-			padding-left: max(18px, env(safe-area-inset-left, 0px));
-			padding-right: max(18px, env(safe-area-inset-right, 0px));
+			padding-left: max(20px, env(safe-area-inset-left, 0px));
+			padding-right: max(20px, env(safe-area-inset-right, 0px));
 		}
 
 		.wrap {
-			max-width: 1040px;
+			max-width: 1240px;
 			margin: 0 auto;
-			padding-block: 56px 72px;
+			padding-block: 40px 80px;
 		}
 
 		a {
-			color: var(--blue);
-			text-underline-offset: 0.2em;
+			color: var(--link);
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.22em;
+		}
+
+		a:hover {
+			text-decoration-thickness: 2px;
 		}
 
 		:focus-visible {
-			outline: 2px solid var(--blue);
+			outline: 3px solid var(--ink);
 			outline-offset: 3px;
 		}
 
 		h1,
 		h2,
 		h3 {
-			text-wrap: balance;
 			margin: 0;
 		}
+
+		/* 作品ごとの色 */
+		.c-teal { --c: var(--teal); --on: var(--on-dark); }
+		.c-cobalt { --c: var(--cobalt); --on: var(--on-dark); }
+		.c-ochre { --c: var(--ochre); --on: var(--on-light); }
+		.c-plum { --c: var(--plum); --on: var(--on-dark); }
+		.c-olive { --c: var(--olive); --on: var(--on-dark); }
+		.c-stone { --c: var(--stone); --on: var(--ink); }
 
 		/* 冒頭 */
 		header {
 			display: grid;
-			gap: 18px;
-			max-width: 44em;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: 24px;
+			border-top: 8px solid var(--ink);
+			padding-top: 20px;
 		}
 
 		.who {
+			grid-column: 1 / -1;
 			margin: 0;
 			font-weight: 700;
-			color: var(--sub);
+			font-size: 0.95rem;
 		}
 
 		h1 {
-			font-size: clamp(2rem, 1.2rem + 3.4vw, 3.4rem);
+			grid-column: 1 / -1;
+			margin-top: clamp(48px, 8vw, 120px);
+			font-size: clamp(2.3rem, 0.8rem + 7vw, 7.6rem);
 			font-weight: 900;
-			line-height: 1.3;
-			letter-spacing: 0.01em;
+			line-height: 1.12;
+			letter-spacing: -0.02em;
 		}
 
 		h1 span {
-			display: inline-block;
+			display: block;
 		}
 
-		header p {
-			margin: 0;
+		.palette {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: 3fr 2fr 1.4fr 1fr 0.7fr 0.5fr;
+			height: 14px;
+			margin-top: clamp(32px, 4vw, 56px);
 		}
 
-		/* 結果の一覧 */
+		.palette i:nth-child(1) { background: var(--teal); }
+		.palette i:nth-child(2) { background: var(--cobalt); }
+		.palette i:nth-child(3) { background: var(--ochre); }
+		.palette i:nth-child(4) { background: var(--plum); }
+		.palette i:nth-child(5) { background: var(--olive); }
+		.palette i:nth-child(6) { background: var(--stone); }
+
+		.lead {
+			grid-column: 5 / -1;
+			margin: 28px 0 0;
+			font-size: 1.08rem;
+			max-width: 40em;
+		}
+
+		.gh {
+			grid-column: 5 / -1;
+			margin: 12px 0 0;
+			font-weight: 700;
+		}
+
+		/* 作品の一覧: 色面のタイル */
 		.index {
-			margin-top: 48px;
-			border-top: 2px solid var(--ink);
+			margin-top: clamp(56px, 7vw, 96px);
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 12px;
 		}
 
 		.index a {
 			display: grid;
-			grid-template-columns: minmax(10em, 1.3fr) 2fr auto;
-			align-items: baseline;
-			gap: 4px 24px;
-			padding-block: 12px;
-			border-bottom: 1px solid var(--rule);
-			color: inherit;
+			grid-template-columns: 1fr auto;
+			grid-template-rows: auto 1fr;
+			gap: 8px 12px;
+			min-height: 15.5rem;
+			padding: 20px 22px 22px;
+			background: var(--c);
+			color: var(--on);
 			text-decoration: none;
+			transition: transform 0.25s ease, box-shadow 0.25s ease;
 		}
 
-		.index a:hover .i-name {
-			color: var(--blue);
-			text-decoration: underline;
+		.index a:hover {
+			transform: translateY(-4px);
+			box-shadow: 0 10px 0 -4px var(--ink);
 		}
 
 		.i-name {
+			grid-column: 1;
+			grid-row: 1;
 			font-weight: 700;
+			line-height: 1.5;
+		}
+
+		.i-state {
+			grid-column: 2;
+			grid-row: 1;
+			font-size: 0.82rem;
+			font-weight: 500;
+			text-align: right;
 		}
 
 		.i-val {
-			font-family: var(--num);
-			font-weight: 700;
-			color: var(--blue);
-			font-size: 1.15rem;
+			grid-column: 1 / -1;
+			grid-row: 2;
+			align-self: end;
+			font-family: var(--num), var(--jp);
+			font-weight: 800;
+			font-size: clamp(2.3rem, 1.6rem + 1.6vw, 3.2rem);
+			line-height: 1;
+			letter-spacing: -0.03em;
 			font-variant-numeric: tabular-nums;
 		}
 
 		.i-val small {
+			display: block;
+			margin-top: 12px;
 			font-family: var(--jp);
-			font-size: 0.8rem;
-			font-weight: 500;
-			color: var(--sub);
-			margin-left: 0.5em;
-		}
-
-		.i-state {
 			font-size: 0.85rem;
-			color: var(--sub);
-			text-align: right;
+			font-weight: 500;
+			letter-spacing: 0;
+			line-height: 1.6;
 		}
 
 		/* 節見出し */
 		h2 {
-			margin-top: 88px;
-			font-size: 1.5rem;
+			margin-top: clamp(80px, 10vw, 140px);
+			padding-top: 16px;
+			border-top: 8px solid var(--ink);
+			font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3.2rem);
 			font-weight: 900;
-			padding-bottom: 10px;
-			border-bottom: 2px solid var(--ink);
+			line-height: 1.25;
+			letter-spacing: -0.01em;
 		}
 
 		/* 作品 */
 		.work {
 			display: grid;
-			grid-template-columns: 300px 1fr;
-			gap: 36px;
-			padding-block: 44px;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: 24px;
+			padding-block: 56px;
 			border-bottom: 1px solid var(--rule);
 			scroll-margin-top: 16px;
 		}
 
 		.result {
+			grid-column: 1 / span 5;
 			align-self: start;
 			position: sticky;
 			top: calc(env(safe-area-inset-top, 0px) + 20px);
-			background-color: var(--sheet);
-			background-image:
-				linear-gradient(var(--grid) 1px, transparent 1px),
-				linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-			background-size: 12px 12px;
-			border: 1px solid var(--rule);
-			padding: 22px 22px 20px;
+			background: var(--c);
+			color: var(--on);
+			padding: 28px 28px 30px;
+			min-height: 22rem;
+			display: flex;
+			flex-direction: column;
 		}
 
 		.value {
-			margin: 0;
+			margin: 0 0 auto;
+			padding-bottom: 32px;
 			font-family: var(--num);
-			font-weight: 700;
-			font-size: clamp(3rem, 2.2rem + 2.6vw, 4.2rem);
-			line-height: 1;
-			letter-spacing: -0.02em;
-			color: var(--blue);
+			font-weight: 800;
+			font-size: clamp(5rem, 2.6rem + 6vw, 10rem);
+			line-height: 0.9;
+			letter-spacing: -0.05em;
 			font-variant-numeric: tabular-nums;
 			display: flex;
 			flex-wrap: wrap;
 			align-items: baseline;
-			gap: 0 0.12em;
+			gap: 0 0.06em;
 		}
 
 		.value .u {
 			font-family: var(--jp);
 			font-weight: 700;
-			font-size: 0.36em;
+			font-size: 0.3em;
 			letter-spacing: 0;
 		}
 
 		.value .to {
-			font-size: 0.5em;
-			color: var(--sub);
-			margin-inline: 0.1em;
+			font-weight: 500;
+			font-size: 0.55em;
+			margin-inline: 0.08em;
 		}
 
 		.value.long {
-			font-size: 2.9rem;
+			font-size: clamp(2.8rem, 1.6rem + 3.4vw, 6rem);
+			flex-wrap: nowrap;
 		}
 
 		.value.word {
 			font-family: var(--jp);
 			font-weight: 900;
-			font-size: 2.4rem;
+			font-size: clamp(3rem, 2rem + 2.6vw, 4.6rem);
+			letter-spacing: 0;
 		}
 
 		.what {
-			margin: 14px 0 0;
-			font-size: 0.9rem;
-			line-height: 1.7;
+			margin: 0;
+			font-size: 0.92rem;
+			line-height: 1.75;
+			border-top: 2px solid currentColor;
+			padding-top: 12px;
 		}
 
 		.what+.what {
-			margin-top: 10px;
-			padding-top: 10px;
-			border-top: 1px solid var(--rule);
-			color: var(--sub);
+			margin-top: 14px;
+			border-top-width: 1px;
 		}
 
 		.body {
+			grid-column: 7 / -1;
 			display: grid;
-			gap: 18px;
+			align-content: start;
+			gap: 22px;
 			min-width: 0;
 		}
 
 		.body h3 {
-			font-size: 1.6rem;
+			font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.5rem);
 			font-weight: 900;
-			line-height: 1.35;
+			line-height: 1.25;
+			letter-spacing: -0.01em;
 		}
 
 		.body h3 span {
 			display: block;
-			font-size: 1rem;
+			font-size: 1.05rem;
 			font-weight: 500;
+			letter-spacing: 0;
 			color: var(--sub);
-			margin-top: 4px;
+			margin-top: 10px;
 		}
 
 		.tech {
-			margin: 0;
-			font-size: 0.88rem;
+			margin: -6px 0 0;
+			font-size: 0.9rem;
 			color: var(--sub);
 		}
 
-		.body img {
+		/* 画像は作品の色面に載せる */
+		.shot {
+			background: var(--c);
+			padding: clamp(12px, 2vw, 24px);
+		}
+
+		.shot img {
 			display: block;
 			width: 100%;
 			max-width: 100%;
 			height: auto;
-			border: 1px solid var(--rule);
 		}
 
-		/* 課題→設計→実装→結果は順番がある流れなので、左に一本の線でつなぐ */
+		/* 課題→設計→実装→結果は順番のある流れなので、太い縦線でつなぎ、結果だけ作品の色で塗る */
 		.steps {
-			margin: 0;
+			margin: 6px 0 0;
 			display: grid;
 			max-width: 40em;
 		}
 
 		.steps>div {
 			display: grid;
-			grid-template-columns: 4em 1fr;
-			gap: 0 16px;
+			grid-template-columns: 4.5em 1fr;
+			gap: 0 18px;
 			position: relative;
-			padding-bottom: 14px;
+			padding-bottom: 18px;
 		}
 
 		.steps>div::before {
 			content: "";
 			position: absolute;
-			left: 0.45em;
-			top: 1.1em;
-			bottom: -0.2em;
+			left: 5px;
+			top: 1.2em;
+			bottom: -0.3em;
 			width: 2px;
-			background: var(--rule);
+			background: var(--ink);
 		}
 
 		.steps>div:last-child::before {
@@ -299,31 +379,30 @@
 		}
 
 		.steps dt {
-			font-weight: 700;
-			font-size: 0.9rem;
-			padding-left: 1.4em;
+			font-weight: 900;
+			padding-left: 24px;
 			position: relative;
 		}
 
 		.steps dt::before {
 			content: "";
 			position: absolute;
-			left: 0.1em;
-			top: 0.62em;
-			width: 0.75em;
-			height: 0.75em;
-			border: 2px solid var(--sub);
-			background: var(--ground);
-			box-sizing: border-box;
+			left: 0;
+			top: 0.55em;
+			width: 12px;
+			height: 12px;
+			border: 2px solid var(--ink);
+			background: var(--bg);
 		}
 
 		.steps>div:last-child dt::before {
-			border-color: var(--blue);
-			background: var(--blue);
-		}
-
-		.steps>div:last-child dt {
-			color: var(--blue);
+			width: 14px;
+			height: 14px;
+			left: -1px;
+			border: 0;
+			background: var(--c);
+			outline: 2px solid var(--ink);
+			outline-offset: 0;
 		}
 
 		.steps dd {
@@ -333,7 +412,7 @@
 		.links {
 			display: flex;
 			flex-wrap: wrap;
-			gap: 8px 24px;
+			gap: 8px 28px;
 			margin: 0;
 			font-weight: 700;
 		}
@@ -341,63 +420,101 @@
 		.private {
 			margin: 0;
 			max-width: 40em;
-			font-size: 0.92rem;
-			border-left: 3px solid var(--ink);
-			padding-left: 14px;
+			font-size: 0.94rem;
+			border-left: 8px solid var(--c);
+			padding-left: 18px;
 		}
 
 		/* 技術 */
 		.skills {
 			display: grid;
-			grid-template-columns: 8em 1fr;
-			gap: 10px 24px;
-			margin: 28px 0 0;
-			max-width: 46em;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: 24px;
+			margin: 36px 0 0;
 		}
 
 		.skills dt {
-			font-weight: 700;
-			color: var(--sub);
+			grid-column: 1 / span 3;
+			font-weight: 900;
+			border-top: 2px solid var(--ink);
+			padding-block: 12px;
 		}
 
 		.skills dd {
+			grid-column: 4 / -1;
 			margin: 0;
+			border-top: 1px solid var(--rule);
+			padding-block: 12px;
 		}
 
 		footer {
-			margin-top: 72px;
-			padding-top: 18px;
-			border-top: 2px solid var(--ink);
+			margin-top: clamp(80px, 10vw, 140px);
+			padding-top: 20px;
+			border-top: 8px solid var(--ink);
 		}
 
 		footer p {
 			margin: 0;
+			font-size: clamp(1.4rem, 1rem + 1.4vw, 2.2rem);
+			font-weight: 900;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.index a {
+				transition: none;
+			}
+
+			.index a:hover {
+				transform: none;
+			}
+		}
+
+		@media (max-width: 1000px) {
+			.index {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+
+			.lead,
+			.gh {
+				grid-column: 1 / -1;
+			}
+
+			.result {
+				grid-column: 1 / span 6;
+			}
+
+			.body {
+				grid-column: 7 / -1;
+			}
 		}
 
 		@media (max-width: 760px) {
 			.wrap {
-				padding-block: 36px 56px;
+				padding-block: 24px 56px;
+			}
+
+			.index {
+				grid-template-columns: 1fr;
 			}
 
 			.index a {
-				grid-template-columns: 1fr auto;
-			}
-
-			.i-val {
-				grid-column: 1 / -1;
-				grid-row: 2;
+				min-height: 11rem;
 			}
 
 			.work {
 				grid-template-columns: 1fr;
-				gap: 22px;
+				row-gap: 22px;
+				padding-block: 40px;
 			}
 
 			.result {
+				grid-column: 1;
 				position: static;
+				min-height: 0;
+				padding: 22px 20px 24px;
 			}
 
-			/* 狭い幅では作品名を数値の欄より先に出す */
+			/* 狭い幅では作品名を色面より先に出す */
 			.body {
 				display: contents;
 			}
@@ -408,7 +525,7 @@
 			}
 
 			.tech {
-				margin-top: -12px;
+				margin-top: -14px;
 			}
 
 			.steps>div {
@@ -416,18 +533,29 @@
 			}
 
 			.steps dd {
-				padding-left: 1.4em;
+				padding-left: 24px;
 			}
 
 			.skills {
 				grid-template-columns: 1fr;
-				gap: 2px;
+			}
+
+			.skills dt,
+			.skills dd {
+				grid-column: 1;
+			}
+
+			.skills dt {
+				padding-bottom: 0;
 			}
 
 			.skills dd {
-				margin-bottom: 10px;
+				border-top: 0;
+				padding-top: 2px;
 			}
 		}
+		.work { --accent: var(--c); --on-accent: var(--on); }
+		.toy { margin-block: 8px 4px; }
 	</style>
 </head>
 
@@ -436,26 +564,25 @@
 		<header>
 			<p class="who">kiskyk ／ 都内の大学 コンピュータサイエンス専攻（2年、人工知能コース）</p>
 			<h1><span>作る前に、</span><span>何を作らないかを</span><span>決める。</span></h1>
-			<p>
-				個人開発では、作り始める前に作らないものを決め、作ったあとは数値で確かめます。
-				実装にはAIエージェントを使い、設計の判断と検証は自分で行っています。
-				各作品の左の欄は、その作品で実際に測った結果です。
+			<div class="palette" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+			<p class="lead">
+				個人開発では、作り始める前に作らないものを決め、作ったあとは数値で確かめます。実装にはAIエージェントを使い、設計の判断と検証は自分で行っています。各作品の左の欄は、その作品で実際に測った結果です。4つの作品には、本物と同じ式で動く模型を置いています。触って確かめてみてください。
 			</p>
-			<p><a href="https://github.com/kiskyk" target="_blank" rel="noopener">GitHub: kiskyk</a></p>
+			<p class="gh"><a href="https://github.com/kiskyk" target="_blank" rel="noopener">GitHub: kiskyk</a></p>
 		</header>
 
 		<nav class="index" aria-label="作品と結果の一覧">
-			<a href="#underworld"><span class="i-name">underworld</span><span class="i-val">8/8人<small>布告が全住人の計画に届いた</small></span><span class="i-state">GitHub</span></a>
-			<a href="#llm-fit"><span class="i-name">ローカルLLM適合チェッカー</span><span class="i-val">0.1 GB<small>実測で残ったVRAM、設計値と一致</small></span><span class="i-state">公開稼働中</span></a>
-			<a href="#ergochair"><span class="i-name">ErgoChair</span><span class="i-val">172 → 43 cm<small>身長から推奨座面高</small></span><span class="i-state">公開稼働中</span></a>
-			<a href="#interchange"><span class="i-name">Interchange 立体戦術マップ</span><span class="i-val">3層<small>実際の高度差で積層</small></span><span class="i-state">GitHub</span></a>
-			<a href="#syllabus"><span class="i-name">シラバス取得と履修計画</span><span class="i-val">294件 / 27秒<small>公開シラバスの取得</small></span><span class="i-state">非公開</span></a>
-			<a href="#startup"><span class="i-name">スタートアップ管理アプリ</span><span class="i-val">最小構成<small>動作を検証済み</small></span><span class="i-state">開発中</span></a>
+			<a href="#underworld" class="c-teal"><span class="i-name">underworld</span><span class="i-val">8/8人<small>布告が全住人の計画に届いた</small></span><span class="i-state">GitHub</span></a>
+			<a href="#llm-fit" class="c-cobalt"><span class="i-name">ローカルLLM適合チェッカー</span><span class="i-val">0.1 GB<small>実測で残ったVRAM、設計値と一致</small></span><span class="i-state">公開稼働中</span></a>
+			<a href="#ergochair" class="c-ochre"><span class="i-name">ErgoChair</span><span class="i-val">172 → 43 cm<small>身長から推奨座面高</small></span><span class="i-state">公開稼働中</span></a>
+			<a href="#interchange" class="c-plum"><span class="i-name">Interchange 立体戦術マップ</span><span class="i-val">3層<small>実際の高度差で積層</small></span><span class="i-state">GitHub</span></a>
+			<a href="#syllabus" class="c-olive"><span class="i-name">シラバス取得と履修計画</span><span class="i-val">294件 / 27秒<small>公開シラバスの取得</small></span><span class="i-state">非公開</span></a>
+			<a href="#startup" class="c-stone"><span class="i-name">スタートアップ管理アプリ</span><span class="i-val">最小構成<small>動作を検証済み</small></span><span class="i-state">開発中</span></a>
 		</nav>
 
 		<h2>公開している制作物</h2>
 
-		<article class="work" id="underworld">
+		<article class="work c-teal" id="underworld">
 			<div class="result">
 				<p class="value">8<span class="to">/</span>8<span class="u">人</span></p>
 				<p class="what">観察者が入力した布告「明日祭りを開く」が、会話2件・内省6件を経て、翌朝には住人8人全員の計画に入った。</p>
@@ -464,8 +591,630 @@
 			<div class="body">
 				<h3>underworld<span>ローカルLLMで動く人工社会</span></h3>
 				<p class="tech">Python、TypeScript、PixiJS、WebSocket、SQLite</p>
-				<img src="https://raw.githubusercontent.com/kiskyk/underworld/main/docs/images/demo-overview.gif"
-					alt="村を上から眺め、8人の住人がそれぞれの予定に従って移動している様子" loading="lazy" width="880" height="520">
+				<section class="toy toy-underworld" aria-label="布告が村に広まる模型">
+	<div class="uw-head">
+		<p class="uw-clock" aria-live="off"><span class="uw-day">1日目</span> <span class="uw-time">14:00</span> <span class="uw-phase">昼</span></p>
+		<dl class="uw-stats">
+			<div><dt>布告に触れた　会話</dt><dd><span class="uw-n-chat">0</span>件</dd></div>
+			<div><dt>内省</dt><dd><span class="uw-n-ref">0</span>件</dd></div>
+			<div><dt>計画に入った</dt><dd><span class="uw-n-plan">0</span>/8人</dd></div>
+		</dl>
+	</div>
+	<div class="uw-map">
+		<svg class="uw-svg" role="group" aria-label="村の見取り図。住人を選ぶと名前と知っていることが出る"></svg>
+		<div class="uw-tip" role="tooltip" id="uw-tip" hidden></div>
+	</div>
+	<form class="uw-ctrl">
+		<label class="uw-field"><span>布告</span><input class="uw-text" type="text" value="明日祭りを開く" maxlength="200" required></label>
+		<button type="submit" class="uw-send">送る</button>
+		<button type="button" class="uw-fast" aria-pressed="false">早送り</button>
+		<button type="button" class="uw-again">もう一度</button>
+	</form>
+	<p class="uw-feed" aria-live="polite">布告を送ると時計が動き出す。住人にカーソルを当てるか Tab で選ぶと、名前と知っていることが出る。</p>
+	<p class="uw-note">LLMは使わない模型。本物では会話と内省の文をローカルLLMが生成する。話題に出すかは、LLMに渡る記憶の数から確率で決める。輪＝布告を記憶、塗り＝計画に入った。<span class="uw-seed"></span></p>
+</section>
+<style>
+	.toy-underworld {
+		font-family: var(--jp);
+		color: var(--ink);
+		background: var(--bg);
+		max-width: 100%;
+	}
+	.toy-underworld .uw-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 4px 16px;
+		border-bottom: 1px solid var(--rule);
+		padding-bottom: 6px;
+	}
+	.toy-underworld .uw-clock {
+		margin: 0;
+		font-weight: 700;
+		font-size: 15px;
+	}
+	.toy-underworld .uw-time {
+		font-family: var(--num);
+		font-variant-numeric: tabular-nums;
+	}
+	.toy-underworld .uw-phase {
+		display: inline-block;
+		background: var(--accent);
+		color: var(--on-accent, #fff);
+		padding: 0 6px;
+		border-radius: 2px;
+		font-size: 13px;
+	}
+	.toy-underworld .uw-stats {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2px 14px;
+		margin: 0;
+		font-size: 12px;
+	}
+	.toy-underworld .uw-stats div {
+		display: flex;
+		gap: 4px;
+		align-items: baseline;
+	}
+	.toy-underworld .uw-stats dt {
+		color: var(--sub);
+	}
+	.toy-underworld .uw-stats dd {
+		margin: 0;
+	}
+	.toy-underworld .uw-stats dd span {
+		font-family: var(--num);
+		font-weight: 700;
+		font-size: 16px;
+		font-variant-numeric: tabular-nums;
+	}
+	.toy-underworld .uw-map {
+		position: relative;
+	}
+	.toy-underworld .uw-svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		font-family: var(--jp);
+	}
+	.toy-underworld .uw-road {
+		stroke: var(--rule);
+		stroke-width: 3;
+	}
+	.toy-underworld .uw-bld rect {
+		fill: var(--bg);
+		stroke: var(--sub);
+		stroke-width: 1;
+	}
+	.toy-underworld .uw-bld text {
+		fill: var(--sub);
+		font-size: 11px;
+		text-anchor: middle;
+		dominant-baseline: central;
+	}
+	.toy-underworld .uw-night {
+		fill: #000;
+		pointer-events: none;
+		transition: opacity .6s;
+	}
+	.toy-underworld .uw-res {
+		cursor: pointer;
+		outline: none;
+	}
+	.toy-underworld .uw-res circle {
+		fill: var(--bg);
+		stroke: var(--sub);
+		stroke-width: 1.5;
+	}
+	.toy-underworld .uw-res text {
+		fill: var(--ink);
+		font-size: 11px;
+		font-weight: 700;
+		text-anchor: middle;
+		dominant-baseline: central;
+		pointer-events: none;
+	}
+	.toy-underworld .uw-res.is-know circle {
+		stroke: var(--accent);
+		stroke-width: 3;
+	}
+	.toy-underworld .uw-res.is-plan circle {
+		fill: var(--accent);
+	}
+	.toy-underworld .uw-res.is-plan text {
+		fill: var(--on-accent, #fff);
+	}
+	.toy-underworld .uw-res.is-sleep {
+		opacity: .5;
+	}
+	.toy-underworld .uw-res:focus-visible circle,
+	.toy-underworld .uw-res.is-hover circle {
+		stroke: var(--ink);
+		stroke-width: 3;
+	}
+	.toy-underworld .uw-bub rect {
+		fill: var(--bg);
+		stroke: var(--ink);
+		stroke-width: 1;
+	}
+	.toy-underworld .uw-bub text {
+		fill: var(--ink);
+		font-size: 11px;
+		text-anchor: middle;
+		dominant-baseline: central;
+	}
+	.toy-underworld .uw-bub.is-hit rect {
+		fill: var(--accent);
+		stroke: var(--accent);
+	}
+	.toy-underworld .uw-bub.is-hit text {
+		fill: var(--on-accent, #fff);
+	}
+	.toy-underworld .uw-tip {
+		position: absolute;
+		z-index: 2;
+		max-width: min(260px, 90%);
+		background: var(--bg);
+		color: var(--ink);
+		border: 1px solid var(--ink);
+		border-radius: 2px;
+		padding: 6px 8px;
+		font-size: 12px;
+		line-height: 1.5;
+		pointer-events: none;
+	}
+	.toy-underworld .uw-tip b {
+		font-size: 13px;
+	}
+	.toy-underworld .uw-tip ul {
+		margin: 2px 0 0;
+		padding-left: 1.1em;
+	}
+	.toy-underworld .uw-tip .uw-sub {
+		color: var(--sub);
+	}
+	.toy-underworld .uw-ctrl {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		align-items: center;
+		margin-top: 6px;
+	}
+	.toy-underworld .uw-field {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		flex: 1 1 260px;
+		min-width: 0;
+		font-size: 13px;
+		font-weight: 700;
+	}
+	.toy-underworld .uw-text {
+		flex: 1;
+		min-width: 0;
+		font: inherit;
+		font-weight: 400;
+		color: var(--ink);
+		background: var(--bg);
+		border: 1px solid var(--sub);
+		border-radius: 2px;
+		padding: 5px 7px;
+	}
+	.toy-underworld button {
+		font: inherit;
+		font-size: 13px;
+		color: var(--ink);
+		background: var(--bg);
+		border: 1px solid var(--ink);
+		border-radius: 2px;
+		padding: 5px 10px;
+		cursor: pointer;
+	}
+	.toy-underworld .uw-send,
+	.toy-underworld .uw-fast[aria-pressed="true"] {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: var(--on-accent, #fff);
+	}
+	.toy-underworld button:disabled {
+		opacity: .45;
+		cursor: default;
+	}
+	.toy-underworld button:focus-visible,
+	.toy-underworld .uw-text:focus-visible {
+		outline: 2px solid var(--ink);
+		outline-offset: 2px;
+	}
+	.toy-underworld .uw-feed {
+		margin: 6px 0 0;
+		font-size: 13px;
+		min-height: 1.5em;
+	}
+	.toy-underworld .uw-note {
+		margin: 4px 0 0;
+		font-size: 11px;
+		line-height: 1.5;
+		color: var(--sub);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.toy-underworld .uw-night {
+			transition: none;
+		}
+	}
+</style>
+<script>
+(() => {
+	// core:begin  本物の sim/ の規則を写したもの（underworld.check.mjs が Python の実出力と突き合わせる）
+	const core = (() => {
+		const LOC = {
+			plaza: ["中央広場", 0, 0], church: ["教会", -20, 12], forge: ["鍛冶場", 18, 10],
+			bakery: ["パン焼き小屋", -12, -14], tavern: ["酒場", 14, -12], farm: ["畑", 28, -4],
+			forest: ["森の入り口", -2, 26], well: ["井戸", -6, 2], hall: ["集会所", 6, 18], lodge: ["共同住居", -24, -2]
+		};
+		const EDGES = {};
+		const link = (a, b) => { (EDGES[a] ||= new Set()).add(b); (EDGES[b] ||= new Set()).add(a); };
+		for (const id in LOC) if (id !== "plaza") link("plaza", id);
+		[["farm", "well"], ["forge", "tavern"], ["bakery", "well"]].forEach(([a, b]) => link(a, b));
+		const path = (s, g) => {
+			if (s === g) return [];
+			const prev = {}, seen = new Set([s]), q = [s];
+			while (q.length) {
+				const cur = q.shift();
+				for (const n of EDGES[cur]) {
+					if (seen.has(n)) continue;
+					prev[n] = cur;
+					if (n === g) { const r = [g]; while (r[r.length - 1] !== s) r.push(prev[r[r.length - 1]]); return r.reverse().slice(1); }
+					seen.add(n); q.push(n);
+				}
+			}
+			throw new Error("no path");
+		};
+		const clamp = v => Math.max(0, Math.min(100, Math.round(v * 1e6) / 1e6));
+		const decay = (n, min, sleeping) => {
+			if (sleeping) { n.hunger = clamp(n.hunger + 0.02 * min); n.energy = clamp(n.energy + 0.15 * min); }
+			else { n.hunger = clamp(n.hunger + 0.06 * min); n.energy = clamp(n.energy - 0.04 * min); n.social = clamp(n.social + 0.03 * min); }
+		};
+		const findEntry = (plan, h) => plan.find(e => e.from <= h && h < e.to) || null;
+		const to = (a, goal, kind, dur) => {
+			if (a.loc === goal) return { kind, target: goal, dur, remaining: dur, route: [] };
+			const route = path(a.loc, goal);
+			return { kind: "move", target: goal, dur: route.length, remaining: route.length, route, then: kind };
+		};
+		// 天候は晴れ固定（sim/actions.py の _choose から嵐・雨の分岐を除いたもの）
+		const choose = (a, h) => {
+			const n = a.needs;
+			if (n.energy < 20 || h >= 22 || h < 6) return to(a, a.home, "sleep", 480);
+			if (n.hunger > 60) {
+				const goal = [a.home, "tavern"].reduce((best, g) =>
+					((a.loc !== g ? path(a.loc, g).length : 0) < (a.loc !== best ? path(a.loc, best).length : 0) ? g : best));
+				return to(a, goal, "eat", 30);
+			}
+			const e = findEntry(a.plan, h);
+			if (e) return to(a, e.location, e.action, { work: 60, eat: 30, socialize: 60, idle: 15 }[e.action]);
+			if (n.social > (17 <= h && h < 21 ? 20 : 70)) return to(a, "plaza", "socialize", 60);
+			if (9 <= h && h < 17) return to(a, a.work, "work", 60);
+			return { kind: "idle", target: a.loc, dur: 15, remaining: 15, route: [] };
+		};
+		const IMP = { observation: 0.2, conversation: 0.6, reflection: 0.9 };
+		const score = (m, now) => 0.995 ** (Math.max(0, now - m.tick) / 10) * m.imp;
+		// --no-embed（デモ録画と同じ）では関連度=1 なので、検索は新しさ×重要度だけで決まる
+		const retrieve = (mems, k, now) => mems.slice().sort((x, y) => score(y, now) - score(x, now)).slice(0, k);
+		const planInput = mems => {
+			const tail = mems.slice(-12);
+			return mems.filter(m => m.imp >= 0.8 && !tail.includes(m)).slice(-3).concat(tail);
+		};
+		const reflectInput = (mems, now) => {
+			const dayStart = Math.floor(now / 1440) * 1440;
+			return mems.filter(m => m.tick >= dayStart).slice(-20);
+		};
+		const chatReady = a => a.needs.social > 10 && !(a.act && ["move", "sleep", "chat"].includes(a.act.kind));
+		return { LOC, path, decay, choose, IMP, score, retrieve, planInput, reflectInput, chatReady,
+			COOLDOWN: 180, SOCIAL_RELIEF: 15, CHAT_MIN: 30 };
+	})();
+	// core:end
+
+	const root = document.currentScript.previousElementSibling.previousElementSibling;
+	const $ = s => root.querySelector(s);
+	const svg = $(".uw-svg"), tip = $(".uw-tip"), feed = $(".uw-feed"), form = $(".uw-ctrl");
+	const input = $(".uw-text"), sendBtn = $(".uw-send"), fastBtn = $(".uw-fast"), againBtn = $(".uw-again");
+	const NS = "http://www.w3.org/2000/svg";
+	const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+	// 住人・家・職場・社交の初期値は sim/village.py の _SPECS と _INITIAL_SOCIAL
+	const SPECS = [
+		["aoi", "アオイ", "lodge", "farm", 55], ["sora", "ソラ", "tavern", "tavern", 80],
+		["garudo", "ガルド", "forge", "forge", 50], ["rito", "リト", "forge", "forge", 70],
+		["mina", "ミーナ", "bakery", "bakery", 75], ["seruka", "セルカ", "church", "church", 60],
+		["oruga", "オルガ", "lodge", "forest", 45], ["berukuri", "ベルクーリ", "hall", "hall", 78]
+	];
+	// 「LLMが布告を話題・内省・計画に出すか」の確率。LLMに渡る布告関連の記憶1件ごとの確率で、実測（会話2件・内省6件・計画8/8人）に寄せた仮置き
+	const Q = { chat: 0.08, reflect: 0.65, plan: 0.85 };
+	const START = 14 * 60, END = 24 * 60 + 9 * 60;
+	const ACT_JP = { work: "仕事", eat: "食事", socialize: "社交", sleep: "睡眠", idle: "ひと休み", move: "移動", chat: "会話" };
+
+	let rng, seed, S, raf = 0, last = 0, acc = 0, fast = false;
+	const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+	const hhmm = t => `${String(Math.floor(t / 60) % 24).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+	const p = (q, k) => 1 - (1 - q) ** k;
+
+	function reset() {
+		seed = Math.floor(Math.random() * 9000) + 1000;
+		rng = mulberry(seed);
+		const agents = SPECS.map(([id, name, home, work, social]) => {
+			const s = 17 + Math.floor(rng() * 2);
+			const a = {
+				id, name, home, work, loc: work,
+				needs: { hunger: 10 + rng() * 30, energy: 76, social },
+				plan: [{ from: 14, to: 17, action: "work", location: work },
+					{ from: s, to: s + 2, action: "socialize", location: rng() < 0.6 ? "plaza" : "tavern" }],
+				act: null, mems: [], know: [], planned: null, reflected: -1
+			};
+			for (let h = 9; h <= 13; h++) a.mems.push({ tick: h * 60, kind: "observation", imp: 0.2, text: `${core.LOC[work][0]}でworkを終えた` });
+			a.act = { kind: "work", target: work, dur: 60, remaining: 1 + Math.floor(rng() * 59), route: [] };
+			return a;
+		});
+		S = { t: START, agents, started: false, done: false, chat: null, lastChat: {}, nChat: 0, nChatAll: 0, nRef: 0, nPlan: 0, bubbles: [], plansDay: 0, text: "" };
+		$(".uw-seed").textContent = ` シード ${seed}。`;
+		input.disabled = false; sendBtn.disabled = false;
+		if (night) draw(true);
+	}
+
+	const rec = (a, kind, text, t, extra) => { const m = { tick: t, kind, imp: core.IMP[kind], text, ...extra }; a.mems.push(m); return m; };
+	const related = list => list.filter(m => m.about).length;
+	const bubble = (ids, text, hit, until) => S.bubbles.push({ ids, text, hit, until });
+	const say = s => { feed.textContent = s; };
+
+	function announce(text) {
+		S.text = text; S.started = true;
+		for (const a of S.agents) {
+			a.mems.push({ tick: S.t, kind: "observation", imp: 0.8, text: `村への布告: ${text}`, about: true });
+			a.know.push(`${hhmm(S.t)} 布告を観察として記憶した（全員同時）`);
+		}
+		say(`${hhmm(S.t)} 布告「${text}」が8人全員の記憶に入った。ここから会話・内省・翌朝の計画へ。`);
+	}
+
+	function startNext(a) {
+		const h = Math.floor(S.t / 60) % 24;
+		a.act = core.choose(a, h);
+		if (a.act.kind === "sleep" && a.reflected !== Math.floor(S.t / 1440)) {
+			a.reflected = Math.floor(S.t / 1440);
+			const k = related(core.reflectInput(a.mems, S.t));
+			const hit = k > 0 && rng() < p(Q.reflect, k);
+			const n = 2 + Math.floor(rng() * 2);
+			for (let i = 0; i < n; i++) rec(a, "reflection", "気づき", S.t, { about: hit && i === 0 });
+			if (hit) { S.nRef++; a.know.push(`${hhmm(S.t)} 就寝前の内省で布告に触れた`); say(`${hhmm(S.t)} ${a.name}が就寝前に内省し、布告のことを考えた。`); }
+			else if (k > 0) a.know.push(`${hhmm(S.t)} 内省では布告に触れなかった`);
+			bubble([a.id], hit ? "内省: 布告" : "内省", hit, S.t + 50);
+		}
+	}
+
+	function endChat(c) {
+		const [a, b] = c.pair;
+		for (const x of c.pair) x.needs.social = Math.max(0, x.needs.social - core.SOCIAL_RELIEF);
+		for (const [me, other] of [[a, b], [b, a]]) {
+			rec(me, "conversation", `${other.name}と会話した`, S.t, { about: c.hit });
+			if (c.hit) me.know.push(`${hhmm(S.t)} ${other.name}との会話で布告の話をした`);
+		}
+		S.chat = null;
+	}
+
+	function maybeConverse() {
+		const A = S.agents;
+		for (let i = 0; i < A.length && !S.chat; i++) for (let j = i + 1; j < A.length && !S.chat; j++) {
+			const a = A[i], b = A[j];
+			if (a.loc !== b.loc || !core.chatReady(a) || !core.chatReady(b)) continue;
+			const key = a.id + "|" + b.id, lastT = S.lastChat[key];
+			if (lastT !== undefined && S.t - lastT <= core.COOLDOWN) continue;
+			S.lastChat[key] = S.t;
+			// 本物は会話の前に相手の名前で記憶を3件検索し、それを会話の文脈としてLLMに渡す
+			const k = related(core.retrieve(a.mems, 3, S.t)) + related(core.retrieve(b.mems, 3, S.t));
+			const hit = k > 0 && rng() < p(Q.chat, k);
+			for (const x of [a, b]) x.act = { kind: "chat", target: x.loc, dur: core.CHAT_MIN, remaining: core.CHAT_MIN, route: [] };
+			S.chat = { pair: [a, b], hit };
+			S.nChatAll++;
+			if (hit) { S.nChat++; say(`${hhmm(S.t)} ${core.LOC[a.loc][0]}で${a.name}と${b.name}が会話し、布告の話になった。`); }
+			bubble([a.id, b.id], hit ? "布告の話" : "世間話", hit, S.t + core.CHAT_MIN);
+		}
+	}
+
+	function requestPlans() {
+		for (const a of S.agents) {
+			const k = related(core.planInput(a.mems));
+			const hit = k > 0 && rng() < p(Q.plan, k);
+			a.planned = hit;
+			a.plan = hit
+				? [{ from: 7, to: 10, action: "work", location: a.work }, { from: 10, to: 13, action: "socialize", location: "plaza" }]
+				: [{ from: 7, to: 12, action: "work", location: a.work }];
+			a.know.push(hit ? `06:00 朝の計画に布告の件を入れた（計画の入力に布告関連の記憶${k}件）`
+				: `06:00 朝の計画には入れなかった（布告関連の記憶${k}件）`);
+			if (hit) S.nPlan++;
+			bubble([a.id], hit ? "計画: 布告" : "計画", hit, S.t + 90);
+		}
+		say(`06:00 朝の計画。直近12件＋重要な記憶3件を見て、${S.nPlan}/8人が布告の件を計画に入れた。`);
+	}
+
+	function step() {
+		S.t++;
+		if (S.t % 1440 === 360 && S.plansDay !== Math.floor(S.t / 1440)) { S.plansDay = Math.floor(S.t / 1440); requestPlans(); }
+		for (const a of S.agents) {
+			const act = a.act;
+			core.decay(a.needs, 1, act && act.kind === "sleep");
+			if (act) {
+				act.remaining--;
+				if (act.kind === "move" && act.route.length) a.loc = act.route.shift();
+				if (act.kind === "chat" && act.remaining <= 0 && S.chat && S.chat.pair.includes(a)) endChat(S.chat);
+				if (act.remaining <= 0) {
+					if (act.kind === "eat") a.needs.hunger = 0;
+					else if (act.kind === "sleep") a.needs.energy = 100;
+					else if (act.kind === "socialize") a.needs.social = Math.max(0, a.needs.social - core.SOCIAL_RELIEF);
+					if (["eat", "sleep", "work"].includes(act.kind)) rec(a, "observation", `${core.LOC[a.loc][0]}で${act.kind}を終えた`, S.t);
+					a.act = null;
+				}
+			}
+			if (!a.act) startNext(a);
+		}
+		maybeConverse();
+		S.bubbles = S.bubbles.filter(b => b.until > S.t);
+		if (S.t >= END) {
+			S.done = true;
+			say(`翌朝9時。布告に触れた会話${S.nChat}件（全${S.nChatAll}件）、内省${S.nRef}件、計画${S.nPlan}/8人。`);
+		}
+	}
+
+	// ---- 描画 ----
+	let W, H, layout, nodes = {}, resEls = {}, bubLayer, night, hoverId = null;
+	const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+
+	function build() {
+		const narrow = root.clientWidth < 480;
+		W = narrow ? 400 : 600; H = narrow ? 260 : 250;
+		svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+		svg.textContent = "";
+		// 道のつながりは本物どおり。配置は道が重ならないよう本物の座標から組み替えた
+		const POS = { lodge: [.06, .12], church: [.3, .08], hall: [.62, .08], tavern: [.9, .2], forest: [.04, .5], plaza: [.47, .45],
+			forge: [.94, .5], bakery: [.16, .86], well: [.5, .9], farm: [.86, .86] };
+		const px = 40, py = 30;
+		layout = {};
+		for (const id in POS) layout[id] = [px + POS[id][0] * (W - 2 * px), py + POS[id][1] * (H - 2 * py)];
+		const roads = el("g", {}, svg);
+		for (const id in core.LOC) {
+			const nb = id === "plaza" ? Object.keys(core.LOC).filter(x => x !== "plaza") : [];
+			for (const o of nb) el("line", { class: "uw-road", x1: layout[id][0], y1: layout[id][1], x2: layout[o][0], y2: layout[o][1] }, roads);
+		}
+		for (const [a, b] of [["farm", "well"], ["forge", "tavern"], ["bakery", "well"]])
+			el("line", { class: "uw-road", x1: layout[a][0], y1: layout[a][1], x2: layout[b][0], y2: layout[b][1] }, roads);
+		for (const id in core.LOC) {
+			const g = el("g", { class: "uw-bld", "aria-hidden": "true" }, svg);
+			const name = core.LOC[id][0], w = name.length * 11 + 10;
+			el("rect", { x: layout[id][0] - w / 2, y: layout[id][1] - 9, width: w, height: 18, rx: 2 }, g);
+			el("text", { x: layout[id][0], y: layout[id][1] }, g).textContent = name;
+		}
+		night = el("rect", { class: "uw-night", x: 0, y: 0, width: W, height: H, opacity: 0 }, svg);
+		resEls = {};
+		for (const a of S.agents) {
+			const g = el("g", { class: "uw-res", tabindex: 0, role: "button", "aria-label": a.name, "aria-describedby": "uw-tip" }, svg);
+			el("circle", { r: 10 }, g);
+			el("text", {}, g).textContent = a.name[0];
+			const show = () => { hoverId = a.id; renderTip(); };
+			const hide = () => { if (hoverId === a.id) { hoverId = null; renderTip(); } };
+			g.addEventListener("pointerenter", show); g.addEventListener("pointerleave", hide);
+			g.addEventListener("focus", show); g.addEventListener("blur", hide);
+			g.addEventListener("keydown", e => { if (e.key === "Escape") { hoverId = null; renderTip(); } });
+			resEls[a.id] = { g, x: null, y: null };
+		}
+		bubLayer = el("g", { "aria-hidden": "true" }, svg);
+	}
+
+	// 同じ場所にいる住人を建物のまわりに並べる
+	function targets() {
+		const at = {}, out = {};
+		for (const a of S.agents) (at[a.loc] ||= []).push(a);
+		for (const loc in at) {
+			const list = at[loc], [cx, cy] = layout[loc], n = list.length;
+			const rx = core.LOC[loc][0].length * 5.5 + 18, ry = 22;
+			list.forEach((a, i) => {
+				const ang = -Math.PI / 2 + (n === 1 ? 0 : i * 2 * Math.PI / n);
+				out[a.id] = [cx + rx * Math.cos(ang), cy + ry * Math.sin(ang)];
+			});
+		}
+		return out;
+	}
+
+	function draw(snap) {
+		const h = Math.floor(S.t / 60) % 24;
+		$(".uw-day").textContent = `${Math.floor(S.t / 1440) + 1}日目`;
+		$(".uw-time").textContent = hhmm(S.t);
+		$(".uw-phase").textContent = h >= 5 && h < 10 ? "朝" : h >= 10 && h < 18 ? "昼" : "夜";
+		$(".uw-n-chat").textContent = S.nChat;
+		$(".uw-n-ref").textContent = S.nRef;
+		$(".uw-n-plan").textContent = S.nPlan;
+		night.setAttribute("opacity", h >= 20 || h < 5 ? 0.28 : h >= 18 || h < 6 ? 0.14 : 0);
+		const tg = targets(), k = snap || reduce.matches ? 1 : 0.18;
+		for (const a of S.agents) {
+			const r = resEls[a.id], [tx, ty] = tg[a.id];
+			r.x = r.x === null ? tx : r.x + (tx - r.x) * k;
+			r.y = r.y === null ? ty : r.y + (ty - r.y) * k;
+			r.g.setAttribute("transform", `translate(${r.x.toFixed(1)} ${r.y.toFixed(1)})`);
+			r.g.classList.toggle("is-know", S.started);
+			r.g.classList.toggle("is-plan", a.planned === true);
+			r.g.classList.toggle("is-sleep", !!a.act && a.act.kind === "sleep");
+			r.g.classList.toggle("is-hover", hoverId === a.id);
+		}
+		bubLayer.textContent = "";
+		for (const b of S.bubbles) {
+			const pts = b.ids.map(id => resEls[id]);
+			const x = pts.reduce((s, r) => s + r.x, 0) / pts.length, y = Math.min(...pts.map(r => r.y)) - 24;
+			const w = b.text.length * 11 + 12, cx = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, x));
+			const g = el("g", { class: "uw-bub" + (b.hit ? " is-hit" : "") }, bubLayer);
+			el("rect", { x: cx - w / 2, y: Math.max(2, y - 9), width: w, height: 18, rx: 3 }, g);
+			el("text", { x: cx, y: Math.max(2, y - 9) + 9 }, g).textContent = b.text;
+		}
+		if (hoverId) renderTip();
+	}
+
+	function renderTip() {
+		if (!hoverId) { tip.hidden = true; return; }
+		const a = S.agents.find(x => x.id === hoverId), r = resEls[a.id];
+		const act = a.act ? (a.act.kind === "move" ? `${core.LOC[a.act.target][0]}へ移動中` : `${core.LOC[a.loc][0]}で${ACT_JP[a.act.kind]}`) : core.LOC[a.loc][0];
+		const items = a.know.length ? a.know : ["まだ布告を知らない"];
+		tip.innerHTML = "";
+		const b = document.createElement("b"); b.textContent = a.name; tip.appendChild(b);
+		const sub = document.createElement("span"); sub.className = "uw-sub"; sub.textContent = `　${act}`; tip.appendChild(sub);
+		const ul = document.createElement("ul");
+		for (const t of items.slice(-5)) { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); }
+		tip.appendChild(ul);
+		tip.hidden = false;
+		const box = svg.getBoundingClientRect(), s = box.width / W;
+		const x = r.x * s, y = r.y * s, tw = tip.offsetWidth, th = tip.offsetHeight;
+		tip.style.left = Math.max(0, Math.min(box.width - tw, x - tw / 2)) + "px";
+		tip.style.top = (y - th - 14 * s > 0 ? y - th - 14 * s : Math.min(y + 14 * s, box.height - th)) + "px";
+	}
+
+	function loop(now) {
+		const dt = Math.min(0.1, (now - (last || now)) / 1000);
+		last = now;
+		if (S.started && !S.done) {
+			const allSleep = S.agents.every(a => a.act && a.act.kind === "sleep");
+			acc += dt * 15 * (fast ? 4 : 1) * (allSleep ? 6 : 1);
+			// 動きを減らす設定では30分ずつ飛ばす
+			const chunk = reduce.matches ? 30 : 1;
+			while (acc >= chunk && !S.done) { for (let i = 0; i < chunk && !S.done; i++) step(); acc -= chunk; }
+		}
+		draw(false);
+		raf = requestAnimationFrame(loop);
+	}
+
+	form.addEventListener("submit", e => {
+		e.preventDefault();
+		const text = input.value.trim();
+		if (!text) { input.focus(); return; }
+		if (S.started) reset();
+		announce(text.slice(0, 200));
+		input.disabled = true; sendBtn.disabled = true;
+	});
+	fastBtn.addEventListener("click", () => { fast = !fast; fastBtn.setAttribute("aria-pressed", String(fast)); });
+	againBtn.addEventListener("click", () => {
+		reset();
+		const text = input.value.trim() || "明日祭りを開く";
+		announce(text.slice(0, 200));
+		input.disabled = true; sendBtn.disabled = true;
+	});
+	let lastNarrow = null;
+	new ResizeObserver(() => {
+		const narrow = root.clientWidth < 480;
+		if (narrow !== lastNarrow) { lastNarrow = narrow; build(); draw(true); }
+	}).observe(root);
+	reset();
+	lastNarrow = root.clientWidth < 480; build(); draw(true);
+	raf = requestAnimationFrame(loop);
+})();
+</script>
+				<div class="shot">
+					<img src="https://raw.githubusercontent.com/kiskyk/underworld/main/docs/images/demo-overview.gif"
+						alt="村を上から眺め、8人の住人がそれぞれの予定に従って移動している様子" loading="lazy" width="880" height="520">
+				</div>
 				<dl class="steps">
 					<div>
 						<dt>課題</dt>
@@ -488,7 +1237,7 @@
 			</div>
 		</article>
 
-		<article class="work" id="llm-fit">
+		<article class="work c-cobalt" id="llm-fit">
 			<div class="result">
 				<p class="value">0.1<span class="u">GB</span></p>
 				<p class="what">16GB環境の実測で残ったVRAM。設計値どおり収まった。</p>
@@ -497,6 +1246,536 @@
 			<div class="body">
 				<h3>ローカルLLM適合チェッカー<span>手持ちのGPUで実用になるモデルを判定する</span></h3>
 				<p class="tech">TypeScript、Cloudflare Pages、Hugging Face API、テスト25件</p>
+				<section class="toy toy-llmfit" aria-label="VRAMにモデルが載るかを試す模型">
+	<div class="toy-llmfit-controls">
+		<label>GPU
+			<select data-k="gpu"></select>
+		</label>
+		<label>モデル
+			<select data-k="model"></select>
+		</label>
+		<label class="toy-llmfit-ctx">コンテキスト長 <output data-k="ctxout"></output>
+			<input type="range" data-k="ctx" min="0" max="6" step="1" value="2">
+		</label>
+	</div>
+
+	<div class="toy-llmfit-stage">
+		<div class="toy-llmfit-boxlabel"><span data-k="boxname"></span><span data-k="need"></span></div>
+		<div class="toy-llmfit-track">
+			<div class="toy-llmfit-box" data-k="box"></div>
+			<div class="toy-llmfit-bar">
+				<div class="toy-llmfit-seg toy-llmfit-w" data-k="w"></div>
+				<div class="toy-llmfit-seg toy-llmfit-kv" data-k="kv"></div>
+				<div class="toy-llmfit-seg toy-llmfit-oh" data-k="oh"></div>
+			</div>
+			<div class="toy-llmfit-spill" data-k="spill"></div>
+		</div>
+		<ul class="toy-llmfit-legend">
+			<li><i class="toy-llmfit-w"></i><span data-k="lw">重み</span></li>
+			<li><i class="toy-llmfit-kv"></i><span data-k="lkv">KVキャッシュ</span></li>
+			<li><i class="toy-llmfit-oh"></i>オーバーヘッド 0.8GB</li>
+		</ul>
+	</div>
+
+	<div class="toy-llmfit-result" aria-live="polite">
+		<div class="toy-llmfit-verdict" data-k="verdict"></div>
+		<div class="toy-llmfit-facts">
+			<div><span>量子化</span><b data-k="quant"></b></div>
+			<div><span>余裕</span><b data-k="head"></b></div>
+		</div>
+		<p class="toy-llmfit-why" data-k="why"></p>
+		<p class="toy-llmfit-warn" data-k="warn"></p>
+	</div>
+
+	<p class="toy-llmfit-note">模型: モデルは数個だけ（値は実在のもの）。本物は Hugging Face から取得する。<a href="https://local-llm-fit.pages.dev" target="_blank" rel="noopener">本物を開く</a></p>
+</section>
+
+<style>
+	.toy-llmfit {
+		font-family: var(--jp);
+		color: var(--ink);
+		width: 100%;
+		max-width: 100%;
+		display: grid;
+		gap: 14px;
+		font-size: 14px;
+		line-height: 1.5;
+	}
+
+	.toy-llmfit-controls {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px 14px;
+	}
+
+	.toy-llmfit-controls label {
+		display: grid;
+		gap: 4px;
+		font-size: 12px;
+		color: var(--sub);
+		min-width: 0;
+	}
+
+	.toy-llmfit-controls select {
+		font: inherit;
+		font-size: 14px;
+		color: var(--ink);
+		background: var(--bg);
+		border: 1px solid var(--rule);
+		border-radius: 2px;
+		padding: 5px 6px;
+		min-width: 0;
+		width: 100%;
+	}
+
+	.toy-llmfit-ctx {
+		grid-column: 1 / -1;
+	}
+
+	.toy-llmfit-ctx output {
+		font-family: var(--num);
+		font-weight: 700;
+		color: var(--ink);
+		font-size: 14px;
+	}
+
+	.toy-llmfit-ctx input {
+		width: 100%;
+		accent-color: var(--accent);
+		margin: 0;
+	}
+
+	.toy-llmfit-stage {
+		display: grid;
+		gap: 6px;
+	}
+
+	.toy-llmfit-boxlabel {
+		display: flex;
+		justify-content: space-between;
+		gap: 8px;
+		font-size: 12px;
+		color: var(--sub);
+	}
+
+	.toy-llmfit-boxlabel span:last-child {
+		font-family: var(--num);
+		color: var(--ink);
+	}
+
+	/* 箱（VRAM）はトラックの左62.5%。右側はみ出し用の余白 */
+	.toy-llmfit-track {
+		position: relative;
+		height: 44px;
+		overflow: hidden;
+	}
+
+	.toy-llmfit-box {
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		border: 2px solid var(--ink);
+		border-radius: 2px;
+		z-index: 2;
+		pointer-events: none;
+	}
+
+	.toy-llmfit-bar {
+		position: absolute;
+		left: 2px;
+		right: 0;
+		top: 6px;
+		bottom: 6px;
+		display: flex;
+	}
+
+	.toy-llmfit-seg {
+		height: 100%;
+		flex: none;
+		transition: width .35s ease;
+	}
+
+	.toy-llmfit .toy-llmfit-w {
+		background: var(--accent);
+	}
+
+	.toy-llmfit .toy-llmfit-kv {
+		background: repeating-linear-gradient(135deg, var(--accent) 0 4px, transparent 4px 7px);
+		box-shadow: inset 0 0 0 1px var(--accent);
+	}
+
+	.toy-llmfit .toy-llmfit-oh {
+		background: var(--sub);
+	}
+
+	.toy-llmfit-spill {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 62.5%;
+		right: 0;
+		z-index: 1;
+		border: 1px dashed var(--sub);
+		border-left: 0;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		padding-right: 4px;
+		font-family: var(--num);
+		font-weight: 700;
+		font-size: 12px;
+		color: var(--ink);
+		pointer-events: none;
+	}
+
+	.toy-llmfit-spill span {
+		background: var(--bg);
+		padding: 1px 4px;
+		border: 1px solid var(--ink);
+		border-radius: 2px;
+	}
+
+	.toy-llmfit-legend {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 14px;
+		font-size: 12px;
+		color: var(--sub);
+	}
+
+	.toy-llmfit-legend li {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+	}
+
+	.toy-llmfit-legend i {
+		display: inline-block;
+		width: 12px;
+		height: 12px;
+	}
+
+	.toy-llmfit-result {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 6px 16px;
+		align-items: center;
+		border-top: 1px solid var(--rule);
+		padding-top: 12px;
+	}
+
+	.toy-llmfit-verdict {
+		background: var(--accent);
+		color: var(--on-accent, #fff);
+		font-weight: 700;
+		font-size: 16px;
+		padding: 6px 12px;
+		border-radius: 2px;
+	}
+
+	.toy-llmfit-verdict[data-v="no"] {
+		background: transparent;
+		color: var(--ink);
+		box-shadow: inset 0 0 0 2px var(--ink);
+	}
+
+	.toy-llmfit-facts {
+		display: flex;
+		gap: 18px;
+		flex-wrap: wrap;
+	}
+
+	.toy-llmfit-facts div {
+		display: grid;
+		line-height: 1.2;
+	}
+
+	.toy-llmfit-facts span {
+		font-size: 11px;
+		color: var(--sub);
+	}
+
+	.toy-llmfit-facts b {
+		font-family: var(--num);
+		font-size: 18px;
+		font-weight: 700;
+	}
+
+	.toy-llmfit-why,
+	.toy-llmfit-warn {
+		grid-column: 1 / -1;
+		margin: 0;
+		font-size: 13px;
+	}
+
+	.toy-llmfit-why {
+		color: var(--sub);
+	}
+
+	.toy-llmfit-warn {
+		color: var(--ink);
+		border-left: 3px solid var(--accent);
+		padding-left: 8px;
+	}
+
+	.toy-llmfit-warn:empty {
+		display: none;
+	}
+
+	.toy-llmfit-note {
+		margin: 0;
+		font-size: 12px;
+		color: var(--sub);
+	}
+
+	.toy-llmfit-note a {
+		color: var(--link, var(--ink));
+	}
+
+	@media (max-width: 420px) {
+		.toy-llmfit {
+			gap: 10px;
+		}
+
+		.toy-llmfit-controls {
+			gap: 8px 8px;
+		}
+
+		.toy-llmfit-controls select {
+			font-size: 13px;
+			padding: 4px 2px;
+		}
+
+		.toy-llmfit-result {
+			gap: 6px 12px;
+			padding-top: 10px;
+		}
+
+		.toy-llmfit-verdict {
+			font-size: 14px;
+			padding: 5px 8px;
+		}
+
+		.toy-llmfit-facts {
+			gap: 12px;
+		}
+
+		.toy-llmfit-facts b {
+			font-size: 16px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		.toy-llmfit-seg {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	(() => {
+		// --- port start（fit.js から移植。check.mjs がこの区間を切り出して本物と突き合わせる）
+		const QUANT_ORDER = [
+			'Q2_K', 'Q3_K_S', 'Q3_K_M', 'Q3_K_L',
+			'Q4_K_S', 'Q4_K_M', 'Q5_K_S', 'Q5_K_M',
+			'Q6_K', 'Q8_0',
+		];
+		const QUALITY_FLOOR_RANK = QUANT_ORDER.indexOf('Q3_K_M');
+		function parseQuant(filename) {
+			const upper = filename.toUpperCase();
+			const found = [...QUANT_ORDER]
+				.sort((a, b) => b.length - a.length)
+				.find((label) => upper.includes(label));
+			if (!found) return null;
+			return { label: found, rank: QUANT_ORDER.indexOf(found) };
+		}
+		const GB = 1024 ** 3;
+		const OVERHEAD_BYTES = 0.8 * GB;
+		function kvCacheBytes(config, contextLength) {
+			const headDim = config.hidden_size / config.num_attention_heads;
+			const kvHeads = config.num_key_value_heads ?? config.num_attention_heads;
+			return 2 * config.num_hidden_layers * kvHeads * headDim * contextLength * 2;
+		}
+		const MOE_NAME_RE = /[-_]A(\d+(?:\.\d+)?)B\b/i;
+		function detectMoE(modelName, config) {
+			const matched = modelName.match(MOE_NAME_RE);
+			if (matched) return { isMoE: true, activeBillions: Number(matched[1]) };
+			const experts = config.num_experts ?? config.num_local_experts;
+			if (experts && experts > 1) return { isMoE: true, activeBillions: null };
+			return { isMoE: false, activeBillions: null };
+		}
+		const TIGHT_MARGIN_BYTES = 1 * GB;
+		const KV_FALLBACK_BYTES_PER_TOKEN_PER_B = 20e3;
+		function hasUsableConfig(config) {
+			return Boolean(
+				config &&
+				Number.isFinite(config.num_hidden_layers) &&
+				Number.isFinite(config.num_attention_heads) &&
+				Number.isFinite(config.hidden_size),
+			);
+		}
+		function modelKvBytes(model, contextLength) {
+			if (hasUsableConfig(model.config)) return kvCacheBytes(model.config, contextLength);
+			if (Number.isFinite(model.totalBillions)) {
+				return KV_FALLBACK_BYTES_PER_TOKEN_PER_B * model.totalBillions * contextLength;
+			}
+			return 0;
+		}
+		function classify({ vramBytes, contextLength, model }) {
+			const kv = modelKvBytes(model, contextLength);
+			const candidates = model.files
+				.map((f) => ({ ...f, quant: parseQuant(f.filename) }))
+				.filter((f) => f.quant !== null)
+				.sort((a, b) => b.quant.rank - a.quant.rank);
+			const best = candidates[0] ?? null;
+			for (const [index, file] of candidates.entries()) {
+				const need = file.sizeBytes + OVERHEAD_BYTES + kv;
+				const headroomBytes = vramBytes - need;
+				if (headroomBytes < 0) continue;
+				const belowFloor = file.quant.rank < QUALITY_FLOOR_RANK;
+				const warning = belowFloor
+					? `${file.quant.label} は実用下限の Q3_K_M を下回るため非推奨です`
+					: '';
+				const verdict = headroomBytes < TIGHT_MARGIN_BYTES
+					? 'tight'
+					: index === 0
+						? 'comfortable'
+						: 'lower-quant';
+				return { verdict, quant: file.quant.label, headroomBytes, warning };
+			}
+			const moe = detectMoE(model.name, model.config);
+			if (moe.isMoE && moe.activeBillions && best) {
+				const need = best.sizeBytes * (moe.activeBillions / model.totalBillions) + OVERHEAD_BYTES + kv;
+				if (need <= vramBytes) {
+					return {
+						verdict: 'offload',
+						quant: best.quant.label,
+						headroomBytes: vramBytes - need,
+						warning: 'エキスパートをCPU側に置く構成（llama.cpp の --override-tensor）が必要です',
+					};
+				}
+			}
+			return { verdict: 'no', quant: null, headroomBytes: null, warning: '' };
+		}
+		// --- port end
+
+		// --- data start（出典は llmfit-test.html 末尾）
+		const GPUS = [
+			{ name: 'RTX 4060', vramGB: 8 },
+			{ name: 'RTX 3080', vramGB: 10 },
+			{ name: 'RTX 5070', vramGB: 12 },
+			{ name: 'RTX 5070 Ti', vramGB: 16 },
+			{ name: 'RTX 4090', vramGB: 24 },
+			{ name: 'RTX 5090', vramGB: 32 },
+		];
+		const SIZES = (name, list) => QUANT_ORDER.map((q, i) => ({ filename: `${name}-${q}.gguf`, sizeBytes: list[i] }));
+		const MODELS = [
+			{
+				name: 'Meta-Llama-3.1-8B-Instruct', totalBillions: 8.030261312,
+				config: { num_hidden_layers: 32, num_attention_heads: 32, num_key_value_heads: 8, hidden_size: 4096 },
+				files: SIZES('Meta-Llama-3.1-8B-Instruct', [3179136416, 3664504224, 4018922912, 4321961376, 4692673952, 4920739232, 5599298976, 5732992416, 6596011424, 8540775840]),
+			},
+			{
+				name: 'Qwen2.5-14B-Instruct', totalBillions: 14.770033664,
+				config: { num_hidden_layers: 48, num_attention_heads: 40, num_key_value_heads: 8, hidden_size: 5120 },
+				files: SIZES('Qwen2.5-14B-Instruct', [5770498176, 6659596416, 7339204736, 7924768896, 8573431936, 8988110976, 10266554496, 10508873856, 12124684416, 15701598336]),
+			},
+			{
+				name: 'gemma-3-27b-it', totalBillions: 27.00900224,
+				config: { num_hidden_layers: 62, num_attention_heads: 32, num_key_value_heads: 16, hidden_size: 5376 },
+				files: SIZES('gemma-3-27b-it', [10503436928, 12167330432, 13437356672, 14543178368, 15673772672, 16546404992, 18766908032, 19271391872, 22166690432, 28707605120]),
+			},
+			{
+				name: 'Qwen3-30B-A3B', totalBillions: 30.532122624,
+				config: { num_hidden_layers: 48, num_attention_heads: 32, num_key_value_heads: 4, hidden_size: 2048 },
+				files: SIZES('Qwen3-30B-A3B', [10908648096, 13428128416, 14076803744, 14583003808, 17984492192, 18632184480, 21099385504, 21744456352, 25104722592, 32483932832]),
+			},
+		];
+		const CTX = [2048, 4096, 8192, 16384, 32768, 65536, 131072];
+		// --- data end
+
+		const LABEL = {
+			comfortable: '余裕あり',
+			tight: 'ギリギリ',
+			'lower-quant': '量子化を下げれば動く',
+			offload: 'オフロードなら動く',
+			no: '動かない',
+		};
+		const root = document.querySelector('.toy-llmfit');
+		if (!root) return;
+		const $ = (k) => root.querySelector(`[data-k="${k}"]`);
+		const gb = (b) => (b / GB).toFixed(1);
+		const BOX = 0.625; // トラック幅のうち箱が占める割合
+
+		$('gpu').innerHTML = GPUS.map((g, i) => `<option value="${i}">${g.name}（${g.vramGB}GB）</option>`).join('');
+		$('gpu').value = '3';
+		$('model').innerHTML = MODELS.map((m, i) => `<option value="${i}">${m.name}</option>`).join('');
+		$('model').value = '2';
+
+		function update() {
+			const gpu = GPUS[$('gpu').value];
+			const model = MODELS[$('model').value];
+			const ctx = CTX[$('ctx').value];
+			const vram = gpu.vramGB * GB;
+			const r = classify({ vramBytes: vram, contextLength: ctx, model });
+			const kv = kvCacheBytes(model.config, ctx);
+			const byLabel = (q) => model.files.find((f) => parseQuant(f.filename).label === q).sizeBytes;
+
+			// 棒に積む重み: 判定で選ばれた量子化。動かないときは最小の Q2_K でも溢れる様子を見せる
+			let weight, wLabel;
+			if (r.verdict === 'offload') {
+				const moe = detectMoE(model.name, model.config);
+				weight = byLabel(r.quant) * (moe.activeBillions / model.totalBillions);
+				wLabel = `重み ${r.quant}（active分だけGPU）`;
+			} else if (r.verdict === 'no') {
+				weight = byLabel('Q2_K');
+				wLabel = '重み Q2_K（最小）';
+			} else {
+				weight = byLabel(r.quant);
+				wLabel = `重み ${r.quant}`;
+			}
+			const total = weight + kv + OVERHEAD_BYTES;
+			const scale = BOX / vram; // 1バイトあたりのトラック比率
+			const pct = (b) => `${Math.min(b * scale, 1) * 100}%`;
+
+			$('ctxout').textContent = ctx.toLocaleString('ja-JP') + ' トークン';
+			$('boxname').textContent = `VRAM ${gpu.vramGB}GB の箱`;
+			$('need').textContent = `必要 ${gb(total)}GB`;
+			$('box').style.width = `${BOX * 100}%`;
+			let used = 0;
+			for (const [k, b] of [['w', weight], ['kv', kv], ['oh', OVERHEAD_BYTES]]) {
+				const w = Math.max(0, Math.min(b * scale, 1 - used));
+				$(k).style.width = `${w * 100}%`;
+				used += w;
+			}
+			const over = total - vram;
+			$('spill').innerHTML = over > 0 ? `<span>${gb(over)}GB はみ出し</span>` : '';
+			$('lw').textContent = wLabel;
+
+			$('verdict').textContent = LABEL[r.verdict];
+			$('verdict').dataset.v = r.verdict;
+			$('quant').textContent = r.quant ?? '―';
+			$('head').textContent = r.headroomBytes == null ? '―' : `${gb(r.headroomBytes)}GB`;
+			const why = {
+				comfortable: `最上位の Q8_0 が入り、余裕が1GB以上残る。`,
+				tight: `収まるが余裕が1GB未満。コンテキストを伸ばすと溢れる。`,
+				'lower-quant': `Q8_0 から順に試し、${r.quant} で初めて箱に収まった。`,
+				offload: `どの量子化も入らないが、MoEなので載る。`,
+				no: `Q2_K まで下げても箱に入らない。`,
+			}[r.verdict];
+			$('why').textContent = why;
+			$('lkv').textContent = `KVキャッシュ ${gb(kv)}GB`;
+			$('warn').textContent = r.warning;
+		}
+		for (const k of ['gpu', 'model', 'ctx']) $(k).addEventListener('input', update);
+		update();
+	})();
+</script>
 				<dl class="steps">
 					<div>
 						<dt>課題</dt>
@@ -522,7 +1801,7 @@
 			</div>
 		</article>
 
-		<article class="work" id="ergochair">
+		<article class="work c-ochre" id="ergochair">
 			<div class="result">
 				<p class="value long">172<span class="u">cm</span><span class="to">→</span>43<span class="u">cm</span></p>
 				<p class="what">身長172cmの入力から推奨座面高43cmを算出し、合う椅子を商品説明から10件抽出した。</p>
@@ -530,6 +1809,196 @@
 			<div class="body">
 				<h3>ErgoChair<span>座面高から椅子を選ぶ</span></h3>
 				<p class="tech">JavaScript、MediaPipe、Cloudflare Pages、テスト6件</p>
+				<section class="toy toy-ergochair" aria-label="身長から座面高を出し、商品説明から座面高を読む模型">
+	<div class="toy-ergochair-grid">
+		<div class="toy-ergochair-left">
+			<label class="toy-ergochair-slider">
+				<span>身長</span>
+				<input type="range" min="140" max="200" step="1" value="172" aria-describedby="toy-ergochair-hv">
+				<output id="toy-ergochair-hv"><b>172</b> cm</output>
+			</label>
+			<svg viewBox="0 0 230 172" role="img" aria-label="横から見た人・椅子・机と寸法線">
+				<g class="toy-ergochair-scene"></g>
+			</svg>
+		</div>
+		<div class="toy-ergochair-right">
+			<dl class="toy-ergochair-read">
+				<div><dt>座面高</dt><dd data-k="seat"></dd></div>
+				<div><dt>推奨範囲</dt><dd data-k="range"></dd></div>
+				<div><dt>差尺</dt><dd data-k="sashaku"></dd></div>
+				<div><dt>机の高さ</dt><dd data-k="desk"></dd></div>
+			</dl>
+			<p class="toy-ergochair-h">商品説明から座面高を読む</p>
+			<div class="toy-ergochair-ex" role="group" aria-label="商品説明の例"></div>
+			<label class="toy-ergochair-in">
+				<input type="text" spellcheck="false" aria-label="商品説明（書き換えられる）" placeholder="商品説明を書いてみる">
+			</label>
+			<p class="toy-ergochair-res" aria-live="polite"><span class="toy-ergochair-mark"></span><span class="toy-ergochair-msg"></span></p>
+		</div>
+	</div>
+	<p class="toy-ergochair-note">式と正規表現は本物と同じ。商品検索と写真解析は省略。</p>
+</section>
+<style>
+	.toy-ergochair { font-family: var(--jp); color: var(--ink); font-size: 14px; line-height: 1.6; }
+	.toy-ergochair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+	.toy-ergochair-left, .toy-ergochair-right { min-width: 0; }
+	.toy-ergochair-slider { display: flex; align-items: center; gap: 10px; }
+	.toy-ergochair-slider input { flex: 1; min-width: 0; accent-color: var(--accent); }
+	.toy-ergochair-slider output { font-family: var(--num); white-space: nowrap; }
+	.toy-ergochair-slider output b { font-size: 22px; font-weight: 800; }
+	.toy-ergochair svg { display: block; width: 100%; max-height: 230px; margin-top: 4px; }
+	.toy-ergochair svg text { font-family: var(--num); font-size: 8px; fill: var(--ink); }
+	.toy-ergochair svg text.j { font-family: var(--jp); font-size: 6.5px; fill: var(--sub); }
+	.toy-ergochair-read { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0; border-top: 1px solid var(--rule); }
+	.toy-ergochair-read div { padding: 4px 0; border-bottom: 1px solid var(--rule); }
+	.toy-ergochair-read dt { font-size: 12px; color: var(--sub); }
+	.toy-ergochair-read dd { margin: 0; font-family: var(--num); font-weight: 700; font-size: 18px; }
+	.toy-ergochair-read dd small { font-size: 12px; font-weight: 500; margin-left: 2px; }
+	.toy-ergochair-h { margin: 12px 0 4px; font-weight: 700; }
+	.toy-ergochair-ex { display: flex; flex-wrap: wrap; gap: 4px; }
+	.toy-ergochair-ex button { font: inherit; font-size: 12px; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 2px; background: var(--bg); color: var(--ink); cursor: pointer; }
+	.toy-ergochair-ex button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent, #fff); border-color: var(--accent); }
+	.toy-ergochair-in { display: block; margin-top: 6px; }
+	.toy-ergochair-in input { width: 100%; box-sizing: border-box; font: inherit; padding: 4px 6px; border: 1px solid var(--rule); border-radius: 2px; background: var(--bg); color: var(--ink); }
+	.toy-ergochair-res { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; }
+	.toy-ergochair-mark { flex: none; width: 34px; height: 34px; display: grid; place-items: center; font-size: 22px; font-weight: 700; border: 2px solid var(--ink); border-radius: 2px; }
+	.toy-ergochair-mark.ok { background: var(--accent); color: var(--on-accent, #fff); border-color: var(--accent); }
+	.toy-ergochair-msg { font-size: 13px; }
+	.toy-ergochair-msg b { font-family: var(--num); }
+	.toy-ergochair-note { margin: 10px 0 0; font-size: 12px; color: var(--sub); }
+	@media (max-width: 560px) {
+		.toy-ergochair-grid { grid-template-columns: 1fr; gap: 8px; }
+		.toy-ergochair svg { max-height: 166px; }
+		.toy-ergochair-read { grid-template-columns: repeat(4, 1fr); }
+		.toy-ergochair-read dd { font-size: 15px; }
+		.toy-ergochair-read dd small { display: none; }
+		.toy-ergochair-h { margin-top: 6px; }
+		.toy-ergochair-note { margin-top: 6px; }
+	}
+</style>
+<script>
+(() => {
+	// --- calc.js 移植（E:/dev/ergochair/calc.js と同じ。check.mjs がこの区間を取り出して照合する） ---
+	const round1 = (x) => Math.round(x * 10) / 10;
+	function fromHeight(heightCm) {
+		return recommend(heightCm, heightCm * 0.25, "formula");
+	}
+	function parseSeatRange(text) {
+		const m = text.match(
+			/(?:座面高|座面までの高さ|SH)[^0-9]{0,10}(\d{2,3}(?:\.\d)?)\s*(?:cm|㎝|mm)?\s*[~～〜\-ー–]\s*(?:約)?(\d{2,3}(?:\.\d)?)\s*(cm|㎝|mm)?/i
+		) || text.match(/(?:座面高|座面までの高さ|SH)[^0-9]{0,10}(\d{2,3}(?:\.\d)?)\s*(cm|㎝|mm)/i);
+		if (!m) return null;
+		const nums = m.length === 4 ? [m[1], m[2]] : [m[1], m[1]];
+		let [min, max] = nums.map(Number);
+		if (min > 100 || max > 100) { min /= 10; max /= 10; }
+		if (min > max) [min, max] = [max, min];
+		if (min < 20 || max > 80) return null;
+		return { min, max };
+	}
+	function seatMatches(range, seatMin, seatMax) {
+		return range.min <= seatMax && range.max >= seatMin;
+	}
+	function recommend(heightCm, lowerLegCm, source) {
+		const seat = lowerLegCm;
+		const sashaku = (heightCm * 0.55) / 3;
+		return {
+			source,
+			seatHeight: round1(seat),
+			seatMin: round1(seat - 2),
+			seatMax: round1(seat + 1),
+			sashaku: round1(sashaku),
+			deskHeight: round1(seat + sashaku),
+		};
+	}
+	// --- 移植ここまで ---
+
+	const root = document.currentScript.previousElementSibling.previousElementSibling;
+	const $ = (s) => root.querySelector(s);
+	const slider = $('input[type=range]'), hv = $('output b'), scene = $('.toy-ergochair-scene');
+	const text = $('.toy-ergochair-in input'), mark = $('.toy-ergochair-mark'), msg = $('.toy-ergochair-msg');
+	const EX = [
+		['オフィス', 'オフィスチェア メッシュ 座面高:42～52cm ロッキング付き'],
+		['ゲーミング', 'ゲーミングチェア SH420〜520mm ガス圧昇降'],
+		['ダイニング', 'ダイニングチェア 木製 【座面高】約44.5cm'],
+		['バランス', 'バランスチェア 座面までの高さ 47-57cm'],
+	];
+	const exBox = $('.toy-ergochair-ex');
+	EX.forEach(([name, t]) => {
+		const b = document.createElement('button');
+		b.type = 'button';
+		b.textContent = name;
+		b.title = t;
+		b.onclick = () => { text.value = t; draw(); };
+		exBox.append(b);
+	});
+	text.value = EX[0][1];
+
+	const f = String;
+	const GY = 166; // 床の y
+	const Y = (y) => GY - y;
+
+	function draw() {
+		const H = +slider.value, r = fromHeight(H), seat = r.seatHeight, desk = r.deskHeight;
+		const range = parseSeatRange(text.value), ok = range && seatMatches(range, r.seatMin, r.seatMax);
+		hv.textContent = H;
+		for (const b of exBox.children) b.setAttribute('aria-pressed', b.title === text.value);
+
+		const hip = 62, knee = hip + 0.245 * H, deskX = hip + 0.16 * H, deskEnd = hip + 0.52 * H;
+		const shY = seat + 0.39 * H, elY = desk + 0.03 * H;
+		const line = (x1, y1, x2, y2, w, c = 'var(--ink)') =>
+			`<line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+		const dim = (x, y1, y2) =>
+			line(x, y1, x, y2, 0.8) + line(x - 3, y1, x + 3, y1, 0.8) + line(x - 3, y2, x + 3, y2, 0.8);
+		const label = (x, y, name, val, anchor) =>
+			`<text class="j" x="${x}" y="${Y(y) - 4}" text-anchor="${anchor}">${name}</text><text x="${x}" y="${Y(y) + 5}" text-anchor="${anchor}">${val}</text>`;
+
+		scene.innerHTML =
+			// 床
+			line(0, 0, 230, 0, 1) +
+			// 机
+			`<rect x="${deskX}" y="${Y(desk)}" width="${deskEnd - deskX}" height="3" fill="var(--sub)"/>` +
+			line(deskEnd - 3, desk - 3, deskEnd - 3, 0, 2.5, 'var(--sub)') +
+			// 椅子（色面）
+			`<rect x="${hip - 0.08 * H}" y="${Y(seat)}" width="${0.25 * H}" height="3.5" fill="var(--accent)"/>` +
+			`<rect x="${hip - 0.1 * H}" y="${Y(seat + 0.3 * H)}" width="3.5" height="${0.3 * H - 4}" fill="var(--accent)"/>` +
+			line(hip + 0.03 * H, seat - 3, hip + 0.03 * H, 5, 3, 'var(--accent)') +
+			line(hip - 0.1 * H, 4, hip + 0.16 * H, 4, 2.5, 'var(--accent)') +
+			// 人
+			line(hip - 0.02 * H, seat + 0.06 * H, hip, shY, 0.11 * H) +
+			`<circle cx="${hip + 0.02 * H}" cy="${Y(seat + 0.485 * H)}" r="${0.065 * H}" fill="var(--ink)"/>` +
+			line(hip, seat + 0.04 * H, knee, seat + 0.04 * H, 0.08 * H) +
+			line(knee, seat + 0.04 * H, knee, 0.035 * H, 0.07 * H) +
+			line(knee, 0.02 * H, knee + 0.12 * H, 0.02 * H, 0.04 * H) +
+			line(hip, shY, hip + 0.03 * H, elY, 0.05 * H) +
+			line(hip + 0.03 * H, elY, hip + 0.19 * H, elY, 0.045 * H) +
+			// 座面と机の高さの延長線
+			`<g stroke="var(--sub)" stroke-width="0.5" stroke-dasharray="2 2">${line(20, seat, 200, seat, 0.5, 'var(--sub)')}${line(deskEnd, desk, 200, desk, 0.5, 'var(--sub)')}</g>` +
+			// 座面高の寸法線＋推奨範囲（色面）＋商品の範囲（枠）
+			dim(30, 0, seat) +
+			`<rect x="33" y="${Y(r.seatMax)}" width="4" height="${r.seatMax - r.seatMin}" fill="var(--accent)"/>` +
+			(range ? `<rect x="38.5" y="${Y(range.max)}" width="3" height="${Math.max(range.max - range.min, 0.6)}" fill="none" stroke="var(--ink)" stroke-width="0.8"/>` : '') +
+			label(27, seat / 2, '座面高', f(seat), 'end') +
+			// 机の高さ・差尺
+			dim(180, 0, desk) + label(184, desk * 0.3, '机', f(desk), 'start') +
+			dim(196, seat, desk) + label(200, (seat + desk) / 2, '差尺', f(r.sashaku), 'start');
+
+		const cm = (v) => `${v}<small>cm</small>`;
+		$('[data-k=seat]').innerHTML = cm(seat);
+		$('[data-k=range]').innerHTML = `${r.seatMin}〜${cm(r.seatMax)}`;
+		$('[data-k=sashaku]').innerHTML = cm(r.sashaku);
+		$('[data-k=desk]').innerHTML = cm(desk);
+
+		mark.textContent = range ? (ok ? '○' : '×') : '—';
+		mark.classList.toggle('ok', !!ok);
+		msg.innerHTML = range
+			? `抜き出した範囲 <b>${range.min}〜${range.max}</b> cm。推奨 ${r.seatMin}〜${r.seatMax} cm と${ok ? '重なる' : '重ならない'}`
+			: '座面高が見つからない（または椅子としてありえない値）';
+	}
+	slider.addEventListener('input', draw);
+	text.addEventListener('input', draw);
+	draw();
+})();
+</script>
 				<dl class="steps">
 					<div>
 						<dt>課題</dt>
@@ -555,7 +2024,7 @@
 			</div>
 		</article>
 
-		<article class="work" id="interchange">
+		<article class="work c-plum" id="interchange">
 			<div class="result">
 				<p class="value">3<span class="u">層</span></p>
 				<p class="what">3枚のフロア図を実際の高度差で積み上げ、階層の間隔を1倍から5倍まで変えられる。</p>
@@ -564,6 +2033,380 @@
 			<div class="body">
 				<h3>Interchange 立体戦術マップ<span>階層の重なりを高さで読む</span></h3>
 				<p class="tech">three.js、WebGL、Vite</p>
+				<section class="toy toy-interchange" aria-label="3層のフロアを高度差で積む模型">
+	<div class="ic-bar">
+		<label class="ic-range">
+			<span>階の間隔</span>
+			<input type="range" min="1" max="5" step="0.1" value="5" aria-describedby="ic-heights">
+			<output>5.0 倍</output>
+		</label>
+		<div class="ic-btns">
+			<button type="button" data-yaw="-20" aria-label="左へ回す">左へ</button>
+			<button type="button" data-yaw="20" aria-label="右へ回す">右へ</button>
+			<button type="button" class="ic-top" aria-pressed="false">真上から見る</button>
+		</div>
+	</div>
+	<div class="ic-stage" tabindex="0" role="img" aria-label="3枚のフロアを積んだ模型。ドラッグか矢印キーで回転">
+		<div class="ic-scene"></div>
+	</div>
+	<p class="ic-heights" id="ic-heights" aria-live="polite"></p>
+	<p class="ic-note">
+		<span class="ic-key"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5"/></svg>吹き抜け</span>
+		<span class="ic-key"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9"/></svg>階段</span>
+		図柄は抽象化した模型。本物は three.js でゲームのフロア図を積む。
+	</p>
+</section>
+<style>
+	.toy-interchange {
+		font-family: var(--jp);
+		color: var(--ink);
+		width: 100%;
+		max-height: 440px;
+		--ic-mark: color-mix(in srgb, var(--accent) 72%, var(--ink));
+		overflow: hidden;
+	}
+	.toy-interchange .ic-bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 16px;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.toy-interchange .ic-range {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 13px;
+		flex: 1 1 200px;
+	}
+	.toy-interchange .ic-range input {
+		flex: 1;
+		min-width: 0;
+		accent-color: var(--accent);
+	}
+	.toy-interchange .ic-range output {
+		font-family: var(--num);
+		font-weight: 700;
+		min-width: 3.6em;
+		text-align: right;
+	}
+	.toy-interchange .ic-btns {
+		display: flex;
+		gap: 6px;
+	}
+	.toy-interchange button {
+		font: inherit;
+		font-size: 13px;
+		padding: 5px 10px;
+		border: 1px solid var(--accent);
+		border-radius: 2px;
+		background: transparent;
+		color: var(--ink);
+		cursor: pointer;
+	}
+	.toy-interchange button[aria-pressed="true"] {
+		background: var(--accent);
+		color: var(--on-accent, #fff);
+	}
+	.toy-interchange button:focus-visible,
+	.toy-interchange .ic-stage:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	.toy-interchange .ic-stage {
+		position: relative;
+		height: 330px;
+		margin-top: 8px;
+		border: 1px solid var(--rule);
+		perspective: 1600px;
+		overflow: hidden;
+		cursor: grab;
+		touch-action: none;
+		user-select: none;
+	}
+	.toy-interchange .ic-stage.ic-drag {
+		cursor: grabbing;
+	}
+	.toy-interchange .ic-scene {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 0;
+		height: 0;
+		transform-style: preserve-3d;
+	}
+	.toy-interchange .ic-anim .ic-scene,
+	.toy-interchange .ic-anim .ic-plate,
+	.toy-interchange .ic-anim .ic-shaft {
+		transition: transform .45s ease, width .45s ease, height .45s ease, left .45s ease, top .45s ease;
+	}
+	.toy-interchange .ic-plate {
+		position: absolute;
+		border: 1px solid var(--rule);
+	}
+	.toy-interchange .ic-f0 { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+	.toy-interchange .ic-f1 { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+	.toy-interchange .ic-f2 { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+	.toy-interchange .ic-label {
+		position: absolute;
+		left: 0;
+		top: 0;
+		font-family: var(--num);
+		font-weight: 700;
+		font-size: 12px;
+		line-height: 1;
+		white-space: nowrap;
+		pointer-events: none;
+	}
+	.toy-interchange .ic-label::before {
+		content: "";
+		display: inline-block;
+		width: 10px;
+		border-top: 1px solid currentColor;
+		margin-right: 4px;
+		vertical-align: middle;
+	}
+	.toy-interchange .ic-plate svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+	.toy-interchange .ic-plate .w {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 10;
+	}
+	.toy-interchange .ic-plate .c {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 4;
+		stroke-dasharray: 14 10;
+		opacity: .7;
+	}
+	.toy-interchange .ic-plate .m {
+		fill: none;
+		stroke: var(--ic-mark);
+		stroke-width: 10;
+	}
+	.toy-interchange .ic-f0, .toy-interchange .ic-f0-t { color: var(--sub); }
+	.toy-interchange .ic-f1 { color: var(--ink); }
+	.toy-interchange .ic-f2 { color: var(--ink); }
+	.toy-interchange .ic-shaft {
+		position: absolute;
+		width: 0;
+		border-left: 2px dashed var(--ic-mark);
+		transform-origin: 0 100%;
+	}
+	.toy-interchange .ic-heights {
+		margin: 8px 0 0;
+		font-size: 13px;
+		color: var(--sub);
+	}
+	.toy-interchange .ic-heights b {
+		font-family: var(--num);
+		color: var(--ink);
+	}
+	.toy-interchange .ic-note {
+		margin: 4px 0 0;
+		font-size: 12px;
+		line-height: 1.6;
+		color: var(--sub);
+	}
+	.toy-interchange .ic-key {
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+		margin-right: 10px;
+		color: var(--ink);
+	}
+	.toy-interchange .ic-key svg {
+		width: 12px;
+		height: 12px;
+		fill: none;
+		stroke: var(--ic-mark);
+		stroke-width: 1.6;
+	}
+	@media (max-width: 420px) {
+		.toy-interchange .ic-stage { height: 230px; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.toy-interchange .ic-anim .ic-scene,
+		.toy-interchange .ic-anim .ic-plate,
+		.toy-interchange .ic-anim .ic-shaft { transition: none; }
+	}
+</style>
+<script>
+(() => {
+	const root = document.querySelector('.toy-interchange');
+	/* math:start */
+	// src/data/floors.js と同じ高さ。src/geo/coords.js と同じ地図範囲。
+	const FLOORS = [
+		{ name: 'Ground', y: 0 },
+		{ name: '2nd Floor', y: 25 },
+		{ name: '3rd Floor', y: 34 },
+	];
+	const B = { xMin: -433, xMax: 598, zMin: -442, zMax: 426 };
+	const SPAN_X = B.xMax - B.xMin;
+	const SPAN_Z = B.zMax - B.zMin;
+	// setFloorSpacing と同じ式: position.y = baseY * multiplier
+	const floorY = (baseY, m) => baseY * m;
+	// gameToSvg と同じ向き（右が -x、下が +z）を、ゲーム単位のまま板の上の位置にする。
+	const toPlate = (x, z) => ({ u: B.xMax - x, v: z - B.zMin });
+	/* math:end */
+
+	// 抽象化した図柄（ゲーム座標）。上下の階で同じ位置に吹き抜けと階段を置く。
+	const ATRIA = [[82, -8], [282, -8], [-118, -8]];
+	const STAIRS = [[372, -200], [-208, 184]];
+	const RECT = (x0, z0, x1, z1) => {
+		const a = toPlate(x0, z0), b = toPlate(x1, z1);
+		return `<rect class="w" x="${Math.min(a.u, b.u)}" y="${Math.min(a.v, b.v)}" width="${Math.abs(a.u - b.u)}" height="${Math.abs(a.v - b.v)}"/>`;
+	};
+	const LINE = (x0, z0, x1, z1) => {
+		const a = toPlate(x0, z0), b = toPlate(x1, z1);
+		return `<line class="c" x1="${a.u}" y1="${a.v}" x2="${b.u}" y2="${b.v}"/>`;
+	};
+	const marks = () => ATRIA.map(([x, z]) => { const p = toPlate(x, z); return `<circle class="m" cx="${p.u}" cy="${p.v}" r="44"/>`; }).join('')
+		+ STAIRS.map(([x, z]) => { const p = toPlate(x, z); return `<rect class="m" x="${p.u - 36}" y="${p.v - 36}" width="72" height="72"/>`; }).join('');
+	const ART = [
+		RECT(-340, -300, 500, 280) + RECT(-420, 280, -180, 400) + RECT(340, -430, 580, -300)
+			+ LINE(-300, -8, 460, -8) + LINE(82, -260, 82, 240) + LINE(-300, 340, -180, 340),
+		RECT(-300, -260, 460, 240) + RECT(340, -360, 520, -260)
+			+ LINE(-260, -8, 420, -8) + LINE(82, -220, 82, 200) + LINE(-260, 120, 420, 120),
+		RECT(-240, -240, 420, 220)
+			+ LINE(-200, -8, 380, -8) + LINE(82, -200, 82, 180),
+	];
+
+	const range = root.querySelector('input[type=range]');
+	const out = root.querySelector('output');
+	const stage = root.querySelector('.ic-stage');
+	const scene = root.querySelector('.ic-scene');
+	const topBtn = root.querySelector('.ic-top');
+	const heights = root.querySelector('.ic-heights');
+
+	const plates = FLOORS.map((f, i) => {
+		const el = document.createElement('div');
+		el.className = `ic-plate ic-f${i}`;
+		el.innerHTML = `<svg viewBox="0 0 ${SPAN_X} ${SPAN_Z}" aria-hidden="true">${ART[i]}${marks()}</svg>`;
+		scene.appendChild(el);
+		return el;
+	});
+	const labels = FLOORS.map((f, i) => {
+		const el = document.createElement('span');
+		el.className = `ic-label ic-f${i}-t`;
+		el.textContent = f.name;
+		stage.appendChild(el);
+		return el;
+	});
+	const shafts = [...ATRIA, ...STAIRS].map(([x, z]) => {
+		const el = document.createElement('div');
+		el.className = 'ic-shaft';
+		scene.appendChild(el);
+		return { el, p: toPlate(x, z) };
+	});
+
+	const YAW0 = -28, TILT0 = 62;
+	const LABEL_W = Math.max(...labels.map((el) => el.offsetWidth)) + 10;
+	let yaw = YAW0, tilt = TILT0, top = false;
+
+	// 板の縦横比と高さの縮尺を保ったまま、今の角度で表示枠いっぱいになる板の幅を求める。
+	function fitWidth(m) {
+		const r = SPAN_Z / SPAN_X, a = yaw * Math.PI / 180, t = tilt * Math.PI / 180;
+		const sa = Math.abs(Math.sin(a)), ca = Math.abs(Math.cos(a));
+		const across = ca + r * sa;
+		const tall = (sa + r * ca) * Math.cos(t) + (floorY(FLOORS[FLOORS.length - 1].y, m) / SPAN_X) * Math.sin(t);
+		return Math.min((stage.clientWidth - LABEL_W - 8) / across, (stage.clientHeight - 24) / tall);
+	}
+
+	function placeLabels() {
+		const s = stage.getBoundingClientRect();
+		const rects = plates.map((el) => el.getBoundingClientRect());
+		const x = Math.min(Math.max(...rects.map((r) => r.right)) - s.left + 6, stage.clientWidth - LABEL_W);
+		let prev = Infinity;
+		rects.forEach((r, i) => {
+			// 下の階から順に、上の階のラベルは最低 16px 上へずらして重ならないようにする。
+			const y = Math.min(r.top + r.height / 2 - s.top, prev - 16);
+			prev = y;
+			labels[i].style.transform = `translate(${x}px, ${y - 6}px)`;
+		});
+	}
+
+	function draw() {
+		const m = Number(range.value);
+		const w = fitWidth(m);
+		const k = w / SPAN_X; // 1 ゲーム単位あたりの px。高さも同じ縮尺で積む。
+		const h = SPAN_Z * k;
+		for (const el of plates) Object.assign(el.style, { width: `${w}px`, height: `${h}px`, left: `${-w / 2}px`, top: `${-h / 2}px` });
+		for (const s of shafts) s.el.style.left = `${s.p.u * k - w / 2}px`;
+		scene.style.left = `${(stage.clientWidth - LABEL_W) / 2}px`;
+		const topY = floorY(FLOORS[FLOORS.length - 1].y, m) * k;
+		plates.forEach((el, i) => { el.style.transform = `translateZ(${floorY(FLOORS[i].y, m) * k}px)`; });
+		for (const s of shafts) {
+			s.el.style.height = `${topY}px`;
+			s.el.style.top = `${s.p.v * k - h / 2 - topY}px`;
+			s.el.style.transform = 'rotateX(-90deg)';
+		}
+		// 板の中心が舞台の中心に来るよう、積んだ高さの半分だけ下げる。
+		scene.style.transform = `rotateX(${tilt}deg) rotateZ(${yaw}deg) translateZ(${-topY / 2}px)`;
+		out.value = `${m.toFixed(1)} 倍`;
+		heights.innerHTML = FLOORS.map((f) => `${f.name} <b>${floorY(f.y, m).toFixed(1).replace(/\.0$/, '')}</b>`).join('　')
+			+ '　（ゲーム内の高さ × 倍率）';
+		placeLabels();
+	}
+
+	function animate(fn) {
+		stage.classList.add('ic-anim');
+		fn();
+		draw();
+		const until = performance.now() + 500;
+		const follow = () => { placeLabels(); if (performance.now() < until) requestAnimationFrame(follow); };
+		requestAnimationFrame(follow);
+		clearTimeout(animate.t);
+		animate.t = setTimeout(() => { stage.classList.remove('ic-anim'); placeLabels(); }, 500);
+	}
+
+	function setTop(on) {
+		top = on;
+		topBtn.setAttribute('aria-pressed', String(on));
+		topBtn.textContent = on ? '斜めから見る' : '真上から見る';
+	}
+
+	range.addEventListener('input', draw);
+	root.querySelectorAll('[data-yaw]').forEach((b) => b.addEventListener('click', () => animate(() => { yaw += Number(b.dataset.yaw); })));
+	topBtn.addEventListener('click', () => animate(() => {
+		if (top) { tilt = TILT0; yaw = YAW0; setTop(false); } else { tilt = 0; yaw = 0; setTop(true); }
+	}));
+	stage.addEventListener('keydown', (e) => {
+		const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -6], ArrowDown: [0, 6] }[e.key];
+		if (!d) return;
+		e.preventDefault();
+		yaw += d[0];
+		tilt = Math.max(0, Math.min(80, tilt + d[1]));
+		setTop(tilt === 0);
+		draw();
+	});
+
+	let drag = null;
+	stage.addEventListener('pointerdown', (e) => {
+		drag = { x: e.clientX, y: e.clientY, yaw, tilt };
+		stage.setPointerCapture(e.pointerId);
+		stage.classList.add('ic-drag');
+	});
+	stage.addEventListener('pointermove', (e) => {
+		if (!drag) return;
+		yaw = drag.yaw + (e.clientX - drag.x) * 0.4;
+		tilt = Math.max(0, Math.min(80, drag.tilt - (e.clientY - drag.y) * 0.3));
+		setTop(tilt === 0);
+		draw();
+	});
+	const end = () => { drag = null; stage.classList.remove('ic-drag'); };
+	stage.addEventListener('pointerup', end);
+	stage.addEventListener('pointercancel', end);
+
+	new ResizeObserver(draw).observe(stage);
+	draw();
+})();
+</script>
 				<dl class="steps">
 					<div>
 						<dt>課題</dt>
@@ -588,9 +2431,9 @@
 
 		<h2>非公開の制作物</h2>
 
-		<article class="work" id="syllabus">
+		<article class="work c-olive" id="syllabus">
 			<div class="result">
-				<p class="value">294<span class="u">件</span><span class="to">/</span>27<span class="u">秒</span></p>
+				<p class="value long">294<span class="u">件</span><span class="to">/</span>27<span class="u">秒</span></p>
 				<p class="what">公開シラバスを取得し、履修中の科目が曜日と時限まで一致することを確かめた。</p>
 				<p class="what">卒業要件の残り単位も既存の試算と一致。テスト170件。</p>
 			</div>
@@ -616,14 +2459,12 @@
 					</div>
 				</dl>
 				<p class="private">
-					<strong>公開していない理由：</strong>対象サイトの robots.txt が全てのクローラーを拒否していることを確認したため、公開を見送りました。
-					個人が低頻度で取得することと、公開して多数が自動取得することは別だと判断しています。
-					選考の場では非公開リポジトリを共有できます。
+					<strong>公開していない理由：</strong>対象サイトの robots.txt が全てのクローラーを拒否していることを確認したため、公開を見送りました。個人が低頻度で取得することと、公開して多数が自動取得することは別だと判断しています。選考の場では非公開リポジトリを共有できます。
 				</p>
 			</div>
 		</article>
 
-		<article class="work" id="startup">
+		<article class="work c-stone" id="startup">
 			<div class="result">
 				<p class="value word">開発中</p>
 				<p class="what">最小構成の動作を検証済み。公開に向けて整備している。</p>
